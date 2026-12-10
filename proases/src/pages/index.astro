@@ -1,0 +1,348 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import HeroBg from '../components/HeroBg.astro';
+import Clients from '../components/Clients.astro';
+import { categories } from '../data/services.js';
+
+const slides = [
+  { img: '/proases/img/project-tobalaba.webp', caption: 'Parque Mercado Urbano Tobalaba' },
+  { img: '/proases/img/obra-gruesa.webp', caption: 'Obra gruesa' },
+  { img: '/proases/img/vial.webp', caption: 'Implementación vial' },
+  { img: '/proases/img/paisajismo.webp', caption: 'Paisajismo' },
+];
+---
+
+<Base title="Inicio" clients={false}>
+  <div class="home">
+    <!-- Hero -->
+    <section class="hero wrap">
+      <div class="hero-copy stack" style="--gap:40px">
+        <h1 class="display" data-split>Transformando espacios, construyendo soluciones</h1>
+        <p data-reveal>
+          Nuestras construcciones están pensadas para el presente y para el futuro, con materiales y estructuras que
+          resisten el paso del tiempo.
+        </p>
+        <div data-reveal><Btn href="/proases/contacto">Conversemos</Btn></div>
+      </div>
+
+      <div class="project" data-slider data-reveal>
+        <div class="project-media photo">
+          {slides.map((s, i) => (
+            <img
+              src={s.img}
+              alt={s.caption}
+              class:list={['slide', { 'is-active': i === 0 }]}
+              data-slide
+              data-caption={s.caption}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          ))}
+          <div class="project-shade"></div>
+        </div>
+        <div class="project-meta">
+          <p class="label" data-slider-caption>{slides[0].caption}</p>
+          <div class="slider-ctrl">
+            <button type="button" class="arrow prev" data-prev aria-label="Anterior"></button>
+            <span class="count" data-count>1/{slides.length}</span>
+            <button type="button" class="arrow next" data-next aria-label="Siguiente"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Somos Proases -->
+    <section class="about">
+      <HeroBg variant="band" class="about-bg" />
+      <div class="wrap about-grid">
+        <h2 class="display" data-split>Afrontamos cada desafío con un equipo de ingenieros apasionados por su labor.</h2>
+        <div class="about-side stack" style="--gap:46px">
+          <p class="label c-cyan" data-reveal>Somos Proases</p>
+          <div class="stack" style="--gap:28px" data-reveal>
+            <p>
+              Nuestra especialidad es la ingeniería civil, pero nuestra pasión es ser visionarios en la manera en que
+              planificamos, diseñamos y construimos.
+            </p>
+            <p>
+              Por eso, cada proyecto se convierte en una oportunidad para superarnos, siendo conscientes de que las
+              obras que materializamos, están dejando un legado imborrable que marcará un hito en nuestra trayectoria.
+            </p>
+          </div>
+          <div data-reveal><Btn href="/proases/quienes-somos">Ir a quienes somos</Btn></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prioridad -->
+    <section class="priority wrap">
+      <h2 class="display priority-title" data-split>Nuestra prioridad es ofrecer un servicio profesional y transparente.</h2>
+      <div class="priority-photo photo" data-reveal>
+        <img src="/proases/img/priority.webp" alt="Edificios en altura" loading="lazy" data-parallax />
+      </div>
+      <div class="glass priority-card" data-reveal>
+        <img src="/proases/svg/icon-presupuesto.svg" alt="" width="19" height="21" />
+        <p class="label">
+          Elaboramos nuestros presupuestos con información precisa de metros cuadrados y perimetría. Garantizando un
+          desglose detallado y precios que se ajustan a las necesidades de cada cliente.
+        </p>
+      </div>
+    </section>
+
+    <!-- In-house -->
+    <section class="inhouse">
+      <div class="inhouse-bg" aria-hidden="true">
+        <img src="/proases/img/engineers.webp" alt="" loading="lazy" data-parallax="0.12" />
+      </div>
+      <div class="wrap inhouse-grid">
+        <div class="glass inhouse-card" data-reveal>
+          <img src="/proases/svg/icon-filter.svg" alt="" width="24" height="24" />
+          <p class="label">
+            Contamos con talento propio para ofrecer un servicio integral en cada proyecto, reduciendo
+            subcontrataciones y asegurando la rentabilidad de quienes nos eligen.
+          </p>
+        </div>
+        <h2 class="display" data-split>Profesionales in-house para cada proyecto.</h2>
+      </div>
+    </section>
+
+    <!-- Inclusión -->
+    <section class="inclusion wrap">
+      <h2 class="display inclusion-title" data-split>Comprometidos con la inclusión y responsabilidad social.</h2>
+      <div class="inclusion-photo photo" data-reveal>
+        <img src="/proases/img/inclusion.webp" alt="Equipo de Proases en obra" loading="lazy" data-parallax />
+        <div class="inclusion-shade"></div>
+      </div>
+      <div class="glass inclusion-card" data-reveal>
+        <img src="/proases/svg/icon-graph.svg" alt="" width="24" height="24" />
+        <p class="label">
+          Con un enfoque inclusivo, fomentamos el crecimiento de nuestro equipo y ayudamos a generar un impacto
+          positivo en nuestra comunidad.
+        </p>
+      </div>
+    </section>
+
+    <!-- Soluciones -->
+    <section class="solutions-intro wrap">
+      <div class="stack" style="--gap:40px">
+        <h2 class="display" data-split>Nuestras Soluciones</h2>
+        <p data-reveal>
+          Ingeniería civil visionaria, construcciones duraderas y transparentes, gestión integral de proyectos y
+          compromiso con la comunidad. Nuestro objetivo es que tus proyectos tomen forma.
+        </p>
+        <div data-reveal><Btn href="/proases/servicios" variant="light">Ir a nuestros servicios</Btn></div>
+      </div>
+    </section>
+
+    <section class="solutions" data-solutions>
+      <div class="solutions-pin wrap">
+        <div class="sol-names">
+          {categories.map((c, i) => (
+            <a href={`/proases/servicios#${c.slug}`} class:list={['sol-name', { 'is-active': i === 0 }]} data-sol-name style={`--img:url(${c.image})`}>
+              <span class="sol-idx">{String(i + 1).padStart(2, '0')}</span>
+              <span class="display-sm">{c.short ?? c.name}</span>
+            </a>
+          ))}
+        </div>
+        <div class="sol-media photo">
+          {categories.map((c, i) => (
+            <img src={c.image} alt={c.name} class:list={['sol-img', { 'is-active': i === 0 }]} data-sol-img loading="lazy" />
+          ))}
+        </div>
+        <div class="sol-track" aria-hidden="true"><span class="sol-thumb" data-sol-thumb></span></div>
+      </div>
+    </section>
+
+    <Clients solid />
+
+    <!-- Puente -->
+    <section class="bridge">
+      <div class="bridge-photo photo" data-reveal>
+        <img src="/proases/img/puente.webp" alt="Ingeniero revisando planos en obra" loading="lazy" data-parallax />
+        <div class="bridge-shade"></div>
+      </div>
+      <div class="bridge-copy stack" style="--gap:32px">
+        <h2 class="display" data-split>Queremos ser el puente entre tu visión y el resultado que esperas.</h2>
+        <p data-reveal>
+          Empezar una construcción o remodelación puede resultar desafiante, pero estamos aquí para hacerlo posible.
+          Te acompañaremos y respaldaremos en cada etapa del proceso para brindarte la confianza de tener a
+          profesionales a cargo.
+        </p>
+        <div data-reveal><Btn href="/proases/contacto">Conversemos</Btn></div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .home {
+    background:
+      linear-gradient(180deg, rgba(13, 17, 19, 0.6) 0, rgba(35, 61, 133, 0.6) 1500px, rgba(35, 61, 133, 0) 2300px),
+      linear-gradient(180deg, var(--navy-900) 9%, rgba(31, 54, 119, 0) 57.6%) 0 1758px / 100% 4161px no-repeat,
+      var(--ink);
+    overflow: hidden;
+  }
+
+  /* Hero */
+  .hero { padding-top: clamp(150px, 22vw, 319px); position: relative; z-index: 2; }
+  .hero-copy { margin-left: 16.9%; max-width: 764px; }
+  .hero-copy p { max-width: 610px; }
+  .project { margin-top: clamp(80px, 11vw, 160px); }
+  .project-media { aspect-ratio: 1200 / 620; }
+  .slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 1s var(--ease), transform 1.6s var(--ease); }
+  .slide.is-active { opacity: 1; transform: scale(1); }
+  .project-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(3, 21, 33, 0) 66%, var(--navy-900) 105%);
+    mix-blend-mode: multiply;
+  }
+  .project-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-inline: 104px 104px; }
+  .slider-ctrl { display: flex; align-items: center; gap: 26px; }
+  .arrow {
+    width: 15px;
+    height: 30px;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    background: var(--paper);
+    -webkit-mask: url(/proases/svg/slider-prev-light.svg) center / contain no-repeat;
+    mask: url(/proases/svg/slider-prev-light.svg) center / contain no-repeat;
+    transition: background 0.25s, transform 0.35s var(--ease);
+  }
+  .arrow.next { -webkit-mask-image: url(/proases/svg/slider-next-light.svg); mask-image: url(/proases/svg/slider-next-light.svg); transform: rotate(180deg); }
+  .arrow:hover { background: var(--cyan); }
+  .arrow.prev:hover { transform: translateX(-4px); }
+  .arrow.next:hover { transform: rotate(180deg) translateX(-4px); }
+  .count { font-size: 20px; color: var(--white); min-width: 40px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* About band */
+  .about { position: relative; margin-top: -140px; padding: 300px 0 200px; }
+  .about :global(.about-bg) { top: 0; }
+  .about-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 483px 443px;
+    justify-content: center;
+    gap: 62px;
+    align-items: end;
+  }
+  .about-grid .display { color: var(--white); }
+
+  /* Priority */
+  .priority {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto 180px auto auto;
+  }
+  .priority-title { grid-column: 6 / 12; grid-row: 1 / 3; color: var(--white); position: relative; z-index: 2; }
+  .priority-photo { grid-column: 2 / 9; grid-row: 2 / 4; aspect-ratio: 691 / 483; margin-left: 2px; }
+  .priority-card { grid-column: 7 / 11; grid-row: 3 / 5; margin-top: 265px; margin-left: 10px; z-index: 1; align-self: start; }
+
+  /* In-house */
+  .inhouse { position: relative; margin-top: -300px; padding: 380px 0 240px; }
+  .inhouse-bg { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+  .inhouse-bg img { width: 100%; height: 120%; object-fit: cover; object-position: 60% 30%; }
+  .inhouse-bg::before,
+  .inhouse-bg::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .inhouse-bg::before { background: var(--cyan); mix-blend-mode: color; }
+  .inhouse-bg::after { background: #2e82ab; mix-blend-mode: multiply; }
+  .inhouse-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 385px 590px; justify-content: space-between; align-items: center; padding-inline: 135px 36px; }
+  .inhouse-card { box-shadow: 10px 25px 35px rgba(3, 21, 33, 0.3); }
+  .inhouse-grid .display { color: var(--white); }
+
+  /* Inclusion */
+  .inclusion { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); padding-top: 120px; }
+  .inclusion-title { grid-column: 2 / 8; grid-row: 1; color: var(--white); position: relative; z-index: 2; }
+  .inclusion-photo { grid-column: 6 / 12; grid-row: 2 / 4; aspect-ratio: 590 / 398; margin-top: -160px; margin-left: 9px; box-shadow: 0 2px 35px 10px rgba(17, 31, 69, 0.35); }
+  .inclusion-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 17, 19, 0), rgba(13, 17, 19, 0.41) 50%, rgba(13, 17, 19, 0.6)); }
+  .inclusion-card { grid-column: 3 / 7; grid-row: 3 / 5; margin-top: 10px; margin-left: 3px; z-index: 1; padding-bottom: 70px; box-shadow: -10px -25px 35px rgba(3, 21, 33, 0.3); }
+
+  /* Solutions */
+  .solutions-intro { padding-top: 190px; }
+  .solutions-intro .stack { margin-left: 16.9%; max-width: 790px; }
+  .solutions-intro p { color: var(--white); }
+
+  .solutions { padding: 120px 0 160px; }
+  .solutions-pin { position: relative; display: grid; grid-template-columns: 1fr 486px 60px; gap: 20px; align-items: center; min-height: 100vh; padding-left: 103px; }
+  .sol-names { display: grid; }
+  .sol-name {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--paper);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(30px);
+    pointer-events: none;
+    transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+  }
+  .sol-name.is-active { opacity: 1; transform: none; pointer-events: auto; }
+  .sol-name:hover .display-sm { color: var(--cyan); }
+  .sol-name .display-sm { transition: color 0.3s; max-width: 487px; }
+  .sol-idx { font-family: var(--f-display); font-size: 16px; color: var(--cyan); letter-spacing: 1px; }
+  .sol-media { aspect-ratio: 486 / 501; }
+  .sol-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transition: clip-path 0.9s var(--ease); }
+  .sol-img.is-active { clip-path: inset(0 0 0 0); z-index: 1; }
+  .sol-track { justify-self: center; width: 4px; height: 145px; border-radius: 4px; background: rgba(255, 255, 255, 0.15); position: relative; }
+  .sol-thumb { position: absolute; left: 0; top: 0; width: 4px; height: 25px; border-radius: 40px; background: rgba(255, 255, 255, 0.6); box-shadow: 0 4px 11px var(--cyan); }
+
+  /* Bridge */
+  .bridge { display: grid; grid-template-columns: 880px 1fr; align-items: start; gap: 0; padding-bottom: 160px; position: relative; }
+  .bridge-photo { aspect-ratio: 880 / 619; box-shadow: 0 2px 35px 10px #111f45; }
+  .bridge-shade { position: absolute; inset: 0; background: linear-gradient(122deg, rgba(0, 174, 239, 0) 40.8%, var(--cyan) 86.2%); mix-blend-mode: multiply; }
+  .bridge-copy { margin-left: -153px; margin-top: 44px; max-width: 513px; position: relative; z-index: 1; }
+  .bridge-copy p { max-width: 370px; margin-left: 205px; }
+  .bridge-copy > div { margin-left: 209px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1200px) {
+    .about-grid { grid-template-columns: 1fr 1fr; }
+    .inhouse-grid { grid-template-columns: 1fr 1fr; padding-inline: 0; gap: 60px; }
+    .bridge { grid-template-columns: 60% 1fr; }
+    .bridge-copy { margin-left: -80px; }
+    .bridge-copy p, .bridge-copy > div { margin-left: 120px; }
+    .solutions-pin { padding-left: 0; grid-template-columns: 1fr 40% 40px; }
+  }
+  @media (max-width: 900px) {
+    .hero-copy { margin-left: 0; }
+    .project-meta { padding-inline: 0; }
+    .about { margin-top: -80px; padding: 200px 0 120px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .priority, .inclusion { display: flex; flex-direction: column; gap: 32px; }
+    .priority-photo, .inclusion-photo { margin: 0; width: 100%; }
+    .priority-card, .inclusion-card { margin: -80px 0 0 20px; }
+    .inhouse { margin-top: 80px; padding: 120px 0; }
+    .inhouse-grid { grid-template-columns: 1fr; }
+    .inhouse-grid .display { order: -1; }
+    .inclusion { padding-top: 120px; }
+    .solutions-intro { padding-top: 120px; }
+    .solutions-intro .stack { margin-left: 0; }
+    .solutions { padding: 60px 0 100px; }
+    .solutions-pin { display: block; min-height: 0; }
+    .sol-names { gap: 48px; }
+    .sol-name { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; flex-direction: column-reverse; }
+    .sol-name .display-sm { text-align: center; }
+    .sol-idx { display: none; }
+    .sol-media, .sol-track { display: none; }
+    .bridge { grid-template-columns: 1fr; }
+    .bridge-copy { margin: 40px var(--gutter) 0; }
+    .bridge-copy p, .bridge-copy > div { margin-left: 0; }
+  }
+</style>
+
+<style is:global>
+  /* Imagen bajo cada nombre de solución en mobile */
+  @media (max-width: 900px) {
+    .sol-name::before {
+      content: '';
+      display: block;
+      aspect-ratio: 320 / 220;
+      background: var(--img) center / cover no-repeat;
+      box-shadow: var(--shadow-photo);
+    }
+  }
+</style>

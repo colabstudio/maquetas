@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroBg from '../../components/HeroBg.astro';
+import ServiceRow from '../../components/ServiceRow.astro';
+import { categories, slugify } from '../../data/services.js';
+---
+
+<Base title="Servicios y experiencia">
+  <div class="page-light">
+    <HeroBg variant="inner" />
+    <section class="s-hero wrap">
+      <div class="s-hero-photo photo" data-reveal>
+        <img src="/proases/img/servicios-hero.webp" alt="Parque urbano con edificios de fondo" data-parallax />
+      </div>
+      <div class="s-hero-copy">
+        <p class="eyebrow" data-reveal>Servicios y experiencia</p>
+        <h1 class="display" data-split>De la visión a la ejecución</h1>
+        <p data-reveal>
+          Abordamos proyectos integrales que van desde asesoría e ingeniería hasta soluciones especializadas en
+          estructuras, edificios, instalaciones industriales y comercios en todo el país.
+        </p>
+      </div>
+    </section>
+
+    <section class="s-intro">
+      <h2 class="display c-navy" data-split>
+        Nos aseguramos de cumplir con las normativas técnicas y lograr un resultado impecable en cada proyecto.
+      </h2>
+      <div class="s-intro-row">
+        <p class="c-dark" data-reveal>
+          En Proases, nos destacamos por ir más allá al ofrecer una amplia gama de soluciones enfocadas en brindar
+          efectividad a nuestros clientes. Contamos con herramientas y sistemas especializados, que van desde estaciones
+          topográficas hasta sistemas de impermeabilización y cortes en estructuras de hormigón o metal, para asegurar
+          el éxito de tus proyectos.
+        </p>
+        <div class="photo s-intro-photo" data-reveal>
+          <img src="/proases/img/servicios-intro.webp" alt="Trabajadores en obra" loading="lazy" data-parallax />
+        </div>
+      </div>
+    </section>
+
+    <nav class="filters" aria-label="Filtrar servicios" data-filters>
+      <button type="button" class="chip is-active" data-filter="all">Todos</button>
+      {categories.map((c) => (
+        <button type="button" class="chip" data-filter={c.slug}>{c.short ?? c.name}</button>
+      ))}
+    </nav>
+
+    <section class="cats" data-cats>
+      {categories.map((c, i) => (
+        <article id={c.slug} class:list={['cat', { flip: i % 2 === 1 }]} data-cat={c.slug}>
+          <div class="cat-photo photo" data-reveal>
+            <img src={c.image} alt={c.name} loading="lazy" data-parallax />
+          </div>
+          <div class="cat-copy">
+            <h3 class="h3 c-navy" data-reveal>{c.name}</h3>
+            <p data-reveal>{c.text}</p>
+            <div class="cat-list" data-reveal>
+              {c.services.map((s) => <ServiceRow href={`/proases/servicios/${slugify(s)}`} name={s} />)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-light { position: relative; background: var(--paper); color: var(--ink); overflow: hidden; padding-bottom: 200px; }
+  .s-hero {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 597px 1fr;
+    gap: 110px;
+    align-items: center;
+    padding-top: 278px;
+  }
+  .s-hero-photo { aspect-ratio: 597 / 398; box-shadow: 0 2px 35px 10px rgba(17, 31, 69, 0.35); }
+  .s-hero-copy { color: var(--paper); max-width: 488px; }
+  .s-hero-copy .display { margin: 20px 0; }
+  .s-hero-copy p:last-child { max-width: 483px; }
+
+  .s-intro { position: relative; z-index: 1; width: min(100% - 2 * var(--gutter), 992px); margin: 315px auto 0; }
+  .s-intro-row { display: grid; grid-template-columns: 381px 495px; justify-content: space-between; align-items: center; margin-top: 60px; }
+  .s-intro-photo { aspect-ratio: 495 / 398; box-shadow: 0 2px 35px 10px rgba(17, 31, 69, 0.35); }
+
+  .filters {
+    position: sticky;
+    top: 96px;
+    z-index: 5;
+    width: min(100% - 2 * var(--gutter), 986px);
+    margin: 160px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(235, 235, 235, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 40px;
+  }
+  .chip {
+    border: 1px solid var(--blue);
+    background: transparent;
+    color: var(--navy);
+    border-radius: 40px;
+    padding: 8px 18px;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .chip:hover { background: rgba(17, 145, 208, 0.12); }
+  .chip.is-active { background: var(--navy); border-color: var(--navy); color: var(--paper); }
+
+  .cats { display: flex; flex-direction: column; gap: 120px; width: min(100% - 2 * var(--gutter), 986px); margin: 100px auto 0; }
+  .cat { display: grid; grid-template-columns: 483px 483px; gap: 20px; align-items: center; scroll-margin-top: 180px; }
+  .cat.flip .cat-photo { order: 2; }
+  .cat-photo { aspect-ratio: 483 / 380; }
+  .cat-copy > * + * { margin-top: 28px; }
+  .cat-copy p { color: var(--ink); max-width: 452px; }
+  .cat-list { display: flex; flex-direction: column; gap: 10px; margin-top: 40px !important; }
+  .cat.is-hidden { display: none; }
+
+  @media (max-width: 1100px) {
+    .s-hero { grid-template-columns: 1fr 1fr; gap: 60px; }
+    .s-intro-row { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .cat { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 800px) {
+    .s-hero { grid-template-columns: 1fr; padding-top: 150px; gap: 40px; }
+    .s-hero-copy { order: -1; }
+    .s-intro { margin-top: 140px; }
+    .s-intro-row { grid-template-columns: 1fr; }
+    .filters { top: 80px; flex-wrap: nowrap; overflow-x: auto; border-radius: 0; width: 100%; padding-inline: var(--gutter); scrollbar-width: none; }
+    .chip { flex: none; }
+    .cat { grid-template-columns: 1fr; }
+    .cat.flip .cat-photo { order: 0; }
+    .page-light { padding-bottom: 120px; }
+  }
+</style>

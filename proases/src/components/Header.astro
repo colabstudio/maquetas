@@ -1,0 +1,226 @@
+---
+import { categories } from '../data/services.js';
+const path = Astro.url.pathname;
+const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
+---
+
+<header class="site-header" data-header>
+  <div class="bar">
+    <a href="/proases/" class="logo" aria-label="Proases Ingeniería, inicio">
+      <img src="/proases/svg/logo-header.svg" alt="Proases Ingeniería" width="159" height="121" />
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <div class="nav-item has-sub">
+        <a href="/proases/servicios" class:list={['nav-link', { active: is('/proases/servicios') }]}>
+          Servicios y experiencia <span class="chev" aria-hidden="true"></span>
+        </a>
+        <div class="sub">
+          <ul>
+            {categories.map((c) => (
+              <li>
+                <a href={`/proases/servicios#${c.slug}`}>
+                  {c.name}
+                  <span class="icon-arrow" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <a href="/proases/quienes-somos" class:list={['nav-link', { active: is('/proases/quienes-somos') }]}>Quienes somos</a>
+      <a href="/proases/contacto" class:list={['nav-link', { active: is('/proases/contacto') }]}>Contacto</a>
+    </nav>
+
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger>
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <div class="menu" id="menu" data-menu aria-hidden="true">
+    <img class="menu-tri" src="/proases/svg/triangle.svg" alt="" aria-hidden="true" />
+    <nav class="menu-links" aria-label="Menú móvil">
+      <a href="/proases/servicios" data-menu-item>Servicios y experiencia</a>
+      <a href="/proases/quienes-somos" data-menu-item>Quienes somos</a>
+      <a href="/proases/contacto" data-menu-item>Contacto</a>
+    </nav>
+    <div class="menu-pills">
+      <a class="pill" data-menu-item href="https://maps.google.com/?q=Francisco+Noguera+41,+Providencia,+Santiago" target="_blank" rel="noopener">
+        <img src="/proases/svg/pin-cyan.svg" alt="" width="14" height="20" /> Dirección
+      </a>
+      <a class="pill" data-menu-item href="tel:+56224933493"><span class="pill-ic ic-phone"></span> Teléfono</a>
+      <a class="pill" data-menu-item href="mailto:contacto@proases.cl"><span class="pill-ic ic-mail"></span> Email</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    transition: transform 0.5s var(--ease), background 0.4s var(--ease);
+  }
+  .bar {
+    width: min(100% - 2 * var(--gutter), var(--max));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 53px;
+    transition: padding 0.4s var(--ease);
+  }
+  .logo img { width: 159px; height: auto; transition: width 0.4s var(--ease); }
+
+  /* Estado compacto al hacer scroll */
+  .site-header.is-scrolled { background: rgba(3, 21, 33, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .site-header.is-scrolled .bar { padding-block: 14px; }
+  .site-header.is-scrolled .logo img { width: 92px; }
+  .site-header.is-hidden { transform: translateY(-100%); }
+
+  .nav { display: flex; gap: 50px; align-items: center; }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 28px;
+    transition: color 0.3s var(--ease);
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease);
+  }
+  .nav-link:hover, .nav-link.active { color: var(--cyan); }
+  .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
+  .chev {
+    width: 9px;
+    height: 18px;
+    background: var(--cyan);
+    -webkit-mask: url(/proases/svg/chevron-down.svg) center / 18px 9px no-repeat;
+    mask: url(/proases/svg/chevron-down.svg) center / 18px 9px no-repeat;
+    transform: rotate(-90deg);
+    transition: transform 0.35s var(--ease);
+  }
+  .has-sub { position: relative; }
+  .has-sub:hover .chev, .has-sub:focus-within .chev { transform: rotate(0deg); }
+  .sub {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: -24px;
+    min-width: 360px;
+    padding: 18px 24px;
+    background: rgba(3, 21, 33, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 174, 239, 0.35);
+    box-shadow: var(--shadow-card);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+  }
+  .sub::before { content: ''; position: absolute; inset: -20px 0 100% 0; }
+  .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
+  .sub ul { list-style: none; margin: 0; padding: 0; }
+  .sub a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(17, 145, 208, 0.5);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 22px;
+    transition: color 0.25s, padding 0.35s var(--ease);
+  }
+  .sub li:last-child a { border-bottom: 0; }
+  .sub a .icon-arrow { color: var(--cyan); width: 8px; height: 16px; }
+  .sub a:hover { color: var(--cyan); padding-left: 8px; }
+
+  .burger { display: none; }
+  .menu { display: none; }
+
+  @media (max-width: 900px) {
+    .nav { display: none; }
+    .bar { padding-top: 24px; }
+    .logo img { width: 100px; }
+    .site-header.is-scrolled .logo img { width: 72px; }
+    .burger {
+      display: grid;
+      place-content: center;
+      gap: 9px;
+      width: 48px;
+      height: 48px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+    .burger span {
+      display: block;
+      width: 36px;
+      height: 2px;
+      background: var(--cyan);
+      transition: transform 0.45s var(--ease);
+    }
+    :global(.menu-open) .burger span:first-child { transform: translateY(5.5px) rotate(45deg); }
+    :global(.menu-open) .burger span:last-child { transform: translateY(-5.5px) rotate(-45deg); }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 56px;
+      position: fixed;
+      inset: 0;
+      padding: 120px 52px 48px;
+      background: linear-gradient(180deg, var(--ink) 0%, var(--navy-700) 100%);
+      clip-path: circle(0% at calc(100% - 44px) 48px);
+      transition: clip-path 0.7s var(--ease);
+      overflow: hidden;
+    }
+    :global(.menu-open) .menu { clip-path: circle(150% at calc(100% - 44px) 48px); }
+    .menu-tri { position: absolute; right: -40px; bottom: -20px; width: 75%; opacity: 0.55; transform: scaleX(-1); pointer-events: none; }
+    .menu-links { display: flex; flex-direction: column; gap: 40px; position: relative; }
+    .menu-links a {
+      color: var(--paper);
+      text-decoration: none;
+      font-family: var(--f-display);
+      font-size: 24px;
+      line-height: 1.1;
+    }
+    .menu-pills { display: flex; flex-direction: column; gap: 10px; position: relative; }
+    .pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 48px;
+      border: 1px solid var(--cyan);
+      border-radius: 40px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--f-display);
+      font-size: 16px;
+    }
+    .pill-ic { width: 20px; height: 20px; background: var(--paper); }
+    .ic-phone { -webkit-mask: url(/proases/svg/phone.svg) center / contain no-repeat; mask: url(/proases/svg/phone.svg) center / contain no-repeat; }
+    .ic-mail { -webkit-mask: url(/proases/svg/mail.svg) center / contain no-repeat; mask: url(/proases/svg/mail.svg) center / contain no-repeat; }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+const { href, name } = Astro.props;
+---
+
+<a href={href} class="srow">
+  <span class="label">{name}</span>
+  <span class="icon-arrow" aria-hidden="true"></span>
+</a>
+
+<style>
+  .srow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(435px, 100%);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--blue);
+    color: var(--navy);
+    text-decoration: none;
+    transition: color 0.3s var(--ease), padding 0.45s var(--ease);
+  }
+  .srow::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 100%;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease);
+  }
+  .srow .icon-arrow { color: var(--navy); }
+  .srow:hover { color: var(--blue); padding-left: 10px; }
+  .srow:hover::after { transform: scaleX(1); }
+  .srow:hover .icon-arrow { transform: translateX(6px); color: var(--cyan); }
+</style>

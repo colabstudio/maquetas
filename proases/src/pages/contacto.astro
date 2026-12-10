@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroBg from '../components/HeroBg.astro';
+import Btn from '../components/Btn.astro';
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<Base title="Contacto" clients={false}>
+  <div class="ct">
+    <HeroBg variant="clip" />
+    <section class="c-hero wrap">
+      <p class="eyebrow" data-reveal>¡Unamos fuerzas!</p>
+      <h1 class="display" data-split>Juntos vamos a materializar tus ideas, conversemos.</h1>
+    </section>
+
+    <section class="c-form-wrap wrap">
+      <form class="c-form" data-form data-key={formKey} novalidate data-reveal>
+        <p class="c-form-title">¡Escríbenos! te contactaremos a la brevedad</p>
+        <div class="c-row">
+          <label class="field">
+            <span class="sr">Nombre</span>
+            <input name="name" type="text" placeholder="¿Cuál es tu nombre?" autocomplete="name" required />
+            <small class="err">Cuéntanos tu nombre</small>
+          </label>
+          <label class="field field--lg">
+            <span class="sr">Email</span>
+            <input name="email" type="email" placeholder="¿Cuál es tu mail?" autocomplete="email" required />
+            <small class="err">Revisa el formato del correo</small>
+          </label>
+          <label class="field">
+            <span class="sr">Empresa</span>
+            <input name="company" type="text" placeholder="¿Cuál es tu empresa?" autocomplete="organization" />
+          </label>
+        </div>
+        <label class="field field--msg">
+          <span class="sr">Mensaje</span>
+          <textarea name="message" rows="1" placeholder="Escribe tu mensaje acá" required data-autogrow></textarea>
+          <small class="err">Escribe un mensaje de al menos 10 caracteres</small>
+        </label>
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" />
+        <div class="c-actions">
+          <Btn type="submit" variant="light" data-submit>Enviar</Btn>
+          <p class="c-status" role="status" aria-live="polite" data-status></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="c-map" aria-label="Ubicación">
+      <div class="c-map-img" data-parallax-bg></div>
+      <div class="c-pin" data-reveal>
+        <div class="c-card">
+          <p class="label c-blue"><img src="/proases/svg/pin-cyan.svg" alt="" width="13" height="20" /> Dirección</p>
+          <p class="body-sm">Francisco Noguera 41, Of 201<br />Providencia<br />Santiago - Chile</p>
+          <a
+            class="body-sm c-blue"
+            href="https://www.google.com/maps/search/?api=1&query=Francisco+Noguera+41,+Providencia,+Santiago"
+            target="_blank"
+            rel="noopener">Cómo llegar</a
+          >
+        </div>
+        <span class="c-dot" aria-hidden="true"><img src="/proases/svg/map-dot.svg" alt="" width="20" height="20" /></span>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .ct { position: relative; background: var(--white); overflow: hidden; }
+  .c-hero { position: relative; z-index: 1; padding-top: 206px; padding-left: calc(25% + 65px - 120px); }
+  .c-hero .display { color: var(--paper); margin-top: 21px; max-width: 895px; }
+
+  .c-form-wrap { position: relative; z-index: 3; margin-top: 85px; }
+  .c-form {
+    background: var(--navy);
+    filter: drop-shadow(0 25px 17.5px rgba(3, 21, 33, 0.3));
+    padding: 70px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+  }
+  .c-form-title { font-weight: 700; color: var(--sky); }
+  .c-row { display: grid; grid-template-columns: 285fr 386fr 285fr; gap: 20px; }
+  .field { position: relative; display: block; }
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 253, 245, 0.5);
+    padding: 20px 12px;
+    color: #fffdf5;
+    font-family: var(--f-form);
+    font-size: 20px;
+    line-height: 1.2;
+    outline: none;
+    resize: none;
+    transition: border-color 0.3s;
+  }
+  .field textarea { min-height: 82px; overflow: hidden; }
+  .field::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease);
+  }
+  .field:focus-within::after { transform: scaleX(1); }
+  .field ::placeholder { color: #fffdf5; opacity: 1; transition: opacity 0.3s; }
+  .field :focus::placeholder { opacity: 0.45; }
+  .err { position: absolute; left: 12px; bottom: -22px; font-size: 13px; color: #ffb4a8; opacity: 0; transform: translateY(-4px); transition: 0.3s var(--ease); }
+  .field.invalid input, .field.invalid textarea { border-color: #ff8a78; }
+  .field.invalid .err { opacity: 1; transform: none; }
+  .c-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .c-status { color: var(--sky); font-size: 16px; }
+  .c-form.is-sending :global(.btn) { opacity: 0.6; pointer-events: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .c-map { position: relative; margin-top: -260px; aspect-ratio: 1440 / 707; overflow: hidden; }
+  .c-map-img {
+    position: absolute;
+    inset: -10% 0;
+    background: url(/proases/img/map.webp) center / cover no-repeat;
+    -webkit-mask: url(/proases/svg/map-mask.svg) center / 100% 100% no-repeat;
+    mask: url(/proases/svg/map-mask.svg) center / 100% 100% no-repeat;
+    isolation: isolate;
+  }
+  .c-map-img::after { content: ''; position: absolute; inset: 0; background: rgba(94, 195, 244, 0.6); mix-blend-mode: overlay; }
+  .c-pin { position: absolute; left: calc(41.67% + 29px); top: 48%; z-index: 2; }
+  .c-card { margin-left: 10px; background: var(--navy-900); padding: 20px; color: var(--white); filter: drop-shadow(0 25px 17.5px rgba(3, 21, 33, 0.3)); }
+  .c-card .label { display: flex; gap: 9px; align-items: center; margin-bottom: 9px; }
+  .c-card a { display: inline-block; text-decoration: underline; }
+  .c-dot { display: block; width: 20px; margin-top: -1px; }
+  .c-dot::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+    animation: ping 2s var(--ease) infinite;
+  }
+  @keyframes ping { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(3); opacity: 0; } }
+
+  @media (max-width: 1000px) {
+    .c-form { padding: 48px 32px; }
+    .c-row { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 800px) {
+    .c-hero { padding-left: 0; padding-top: 150px; }
+    .c-form-wrap { width: 100%; margin-top: 60px; }
+    .c-map { aspect-ratio: auto; height: 560px; margin-top: -120px; }
+    .c-pin { left: 20px; top: 46%; }
+  }
+</style>

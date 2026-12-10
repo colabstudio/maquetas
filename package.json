@@ -1,0 +1,8 @@
+{
+  "name": "maquetas-colabstudio",
+  "private": true,
+  "description": "Maquetas interactivas de Colab.Studio. Cada carpeta es un sitio publicado en maquetas.colabstudio.cl/<carpeta>.",
+  "scripts": {
+    "build": "node scripts/build-all.mjs"
+  }
+}

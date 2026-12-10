@@ -1,0 +1,79 @@
+---
+/**
+ * Fondo de hero del Figma: degradado oscuro + ciudad enmascarada (polígono) + triángulo.
+ * variant="inner": Servicios / Quiénes somos (forma hero-mask)
+ * variant="clip":  Plantilla / Contacto (además recortado por hero-clip, borde diagonal)
+ * variant="band":  franja de la Home (forma band-mask)
+ */
+interface Props { variant?: 'inner' | 'clip' | 'band'; class?: string }
+const { variant = 'inner', class: cls } = Astro.props;
+---
+
+<div class:list={['herobg', `herobg--${variant}`, cls]} aria-hidden="true">
+  {variant !== 'band' && <div class="grad" />}
+  <div class="city" data-parallax-bg></div>
+  <img class="tri" src="/proases/svg/triangle.svg" alt="" />
+</div>
+
+<style>
+  .herobg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    aspect-ratio: 1440 / 888;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .grad {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 45%;
+    background: linear-gradient(180deg, var(--ink), var(--navy));
+  }
+  .city {
+    position: absolute;
+    inset: 0;
+    background: url(/proases/img/building-city.webp) 30% 20% / cover no-repeat;
+    -webkit-mask: url(/proases/svg/hero-mask.svg) 0 0 / 100% 100% no-repeat;
+    mask: url(/proases/svg/hero-mask.svg) 0 0 / 100% 100% no-repeat;
+    isolation: isolate;
+  }
+  .city::before,
+  .city::after { content: ''; position: absolute; inset: 0; }
+  .city::before { background: var(--navy-900); mix-blend-mode: hue; }
+  .city::after { background: rgba(3, 21, 33, 0.8); }
+  .tri {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30.4%;
+    height: auto;
+    transform: scaleX(-1);
+  }
+
+  .herobg--clip {
+    left: -1.6%;
+    width: 101.6%;
+    aspect-ratio: 1463 / 602;
+    -webkit-mask: url(/proases/svg/hero-clip.svg) 0 0 / 100% 100% no-repeat;
+    mask: url(/proases/svg/hero-clip.svg) 0 0 / 100% 100% no-repeat;
+  }
+  .herobg--clip .grad { height: 66%; }
+  .herobg--clip .city { height: 147%; }
+
+  .herobg--band { position: absolute; aspect-ratio: 1440 / 863; top: auto; }
+  .herobg--band .city {
+    -webkit-mask-image: url(/proases/svg/band-mask.svg);
+    mask-image: url(/proases/svg/band-mask.svg);
+  }
+  .herobg--band .tri { top: 0; }
+
+  @media (max-width: 700px) {
+    .herobg { aspect-ratio: auto; height: 760px; }
+    .herobg--clip { height: 520px; }
+    .herobg--band { height: 1100px; }
+    .city { background-position: 35% 20%; }
+    .tri { width: 60%; }
+  }
+</style>
