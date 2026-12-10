@@ -1,0 +1,67 @@
+---
+import Clients from './Clients.astro';
+const { clients = true } = Astro.props;
+---
+
+<footer class="footer">
+  {clients && <Clients />}
+  <div class="contact-row">
+    <a href="/proases/" class="f-logo" aria-label="Proases Ingeniería, inicio">
+      <img src="/proases/svg/logo-footer.svg" alt="Proases Ingeniería" width="370" height="86" />
+    </a>
+    <div class="f-box" data-reveal>
+      <div class="f-col">
+        <p class="label c-blue"><img src="/proases/svg/pin.svg" alt="" width="13" height="20" /> Dirección</p>
+        <p class="body-sm">Francisco Noguera 41, Of 201<br />Providencia<br />Santiago - Chile</p>
+      </div>
+      <div class="f-col">
+        <p class="label c-blue"><img src="/proases/svg/phone.svg" alt="" width="17" height="17" /> Teléfono</p>
+        <p class="body-sm">Oficina: <a href="tel:+56224933493">+56 2 2493 34 93</a></p>
+      </div>
+      <div class="f-col">
+        <p class="label c-blue"><img src="/proases/svg/mail.svg" alt="" width="20" height="20" /> Email</p>
+        <p class="body-sm"><a href="mailto:contacto@proases.cl">contacto@proases.cl</a></p>
+      </div>
+    </div>
+  </div>
+  <p class="credit body-sm">Maqueta de diseño · <a href="https://colabstudio.cl" target="_blank" rel="noopener">Colab.Studio</a></p>
+</footer>
+
+<style>
+  .footer {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink) 45%, var(--navy-700) 100%);
+    color: var(--paper);
+    padding-bottom: 24px;
+  }
+  .contact-row {
+    width: min(100% - 2 * 28px, 1385px);
+    margin-inline: auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 80px;
+  }
+  .f-logo img { width: 370px; height: auto; }
+  .f-box {
+    width: min(876px, 100%);
+    display: flex;
+    gap: 50px;
+    padding: 140px 60px;
+    background: var(--navy-900);
+  }
+  .f-col .label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .f-col .body-sm { color: var(--white); padding-left: 24px; }
+  .f-col a { text-decoration: underline; text-underline-offset: 3px; transition: color 0.25s; }
+  .f-col a:hover { color: var(--cyan); }
+  .credit { text-align: center; margin-top: 28px; color: rgba(235, 235, 235, 0.45); font-size: 13px; }
+  .credit a { color: inherit; }
+  @media (max-width: 1100px) {
+    .contact-row { flex-direction: column; align-items: stretch; gap: 48px; }
+    .f-logo { align-self: center; }
+    .f-logo img { width: 240px; }
+    .f-box { width: 100%; padding: 60px 32px; flex-wrap: wrap; }
+  }
+  @media (max-width: 600px) {
+    .f-box { flex-direction: column; gap: 32px; }
+  }
+</style>

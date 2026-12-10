@@ -1,0 +1,49 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '@fontsource/roboto/300.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/700.css';
+import '@fontsource/rubik/400.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  theme?: 'dark' | 'light';
+  clients?: boolean;
+}
+const {
+  title,
+  description = 'Proases Ingeniería: ingeniería civil, obra gruesa, implementación vial, paisajismo e impermeabilización.',
+  theme = 'dark',
+  clients = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Proases Ingeniería</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/proases/svg/logo-header.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <ClientRouter />
+  </head>
+  <body data-theme={theme}>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer clients={clients} />
+    <script>
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>

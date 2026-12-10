@@ -1,0 +1,52 @@
+---
+const { solid = false } = Astro.props;
+---
+
+<section class:list={['clients', { solid }]} aria-labelledby="clients-title">
+  <h2 id="clients-title" class="display" data-split>Han confiado en nosotros</h2>
+  <ul class="logos" data-reveal-group>
+    <li data-reveal><img src="/proases/svg/logo-territoria.svg" alt="Territoria" width="236" height="25" /></li>
+    <li data-reveal><img src="/proases/img/client-aguasandinas.webp" alt="Aguas Andinas" width="211" height="60" /></li>
+    <li data-reveal><img src="/proases/img/client-iquique.webp" alt="Aeropuerto Iquique" width="225" height="73" /></li>
+    <li data-reveal><img src="/proases/img/client-norte.webp" alt="Vespucio Norte" width="162" height="69" /></li>
+    <li data-reveal><img src="/proases/img/client-metro.webp" alt="Grupo Santa Laura" width="177" height="71" /></li>
+    <li data-reveal><img src="/proases/svg/logo-avo.svg" alt="AVO" width="201" height="53" /></li>
+  </ul>
+</section>
+
+<style>
+  .clients {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 55px;
+    padding: clamp(80px, 11vw, 160px) var(--gutter);
+    text-align: center;
+  }
+  .clients.solid { background: var(--navy-900); }
+  .logos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    max-width: 991px;
+  }
+  .logos img {
+    width: auto;
+    height: auto;
+    max-height: 73px;
+    filter: grayscale(0.15);
+    opacity: 0.9;
+    transition: opacity 0.3s, transform 0.4s var(--ease), filter 0.3s;
+  }
+  .logos li:first-child img { height: 25px; }
+  .logos li:hover img { opacity: 1; filter: none; transform: translateY(-4px); }
+  @media (max-width: 700px) {
+    .logos { flex-direction: column; gap: 36px; }
+    .logos img { max-height: 56px; max-width: 200px; }
+  }
+</style>
