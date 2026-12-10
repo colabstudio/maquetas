@@ -99,7 +99,7 @@ import Btn from '../components/Btn.astro';
       <h2 class="h3 c-navy" data-reveal>Nuestras empresas hermanas</h2>
       <div class="q-sisters-logos" data-reveal>
         <img src="/proases/img/empresa-komatsu.webp" alt="Komatsu" width="178" height="101" />
-        <img src="/proases/img/empresa-2.webp" alt="Empresa hermana" width="92" height="90" />
+        <img src="/proases/img/empresa-2.webp" alt="GHD" width="92" height="90" />
         <img src="/proases/img/empresa-3.webp" alt="Empresa hermana" width="128" height="92" />
       </div>
     </section>
@@ -154,12 +154,13 @@ import Btn from '../components/Btn.astro';
   .q-team-head { display: grid; grid-template-columns: 391px 572px; justify-content: space-between; padding-left: 98px; padding-right: 39px; }
   .q-team-photo { width: calc(100% - 64px); margin: 80px auto 0; aspect-ratio: 1381 / 534; box-shadow: var(--shadow-card); }
 
-  .q-sisters { margin-top: 0; background: var(--paper-2); padding: 200px var(--gutter); display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: -60px; position: relative; z-index: -1; padding-top: 260px; }
+  .q-sisters { background: var(--paper-2); padding: 200px var(--gutter); display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: -60px; padding-top: 260px; }
+  .q-team-photo { position: relative; z-index: 1; }
   .q-sisters .h3 { width: 488px; }
   .q-sisters-logos { display: flex; gap: 40px; align-items: center; }
   .q-sisters-logos img { width: auto; max-height: 101px; mix-blend-mode: multiply; }
 
-  .q-contact { display: grid; grid-template-columns: 760px 1fr; gap: 0; align-items: center; padding: 0 0 200px; margin-top: -80px; position: relative; }
+  .q-contact { display: grid; grid-template-columns: 760px 1fr; gap: 0; align-items: center; padding: 0 0 200px; margin-top: -80px; position: relative; z-index: 1; }
   .q-contact-photo { aspect-ratio: 760 / 535; box-shadow: var(--shadow-card); }
   .q-contact-shade { position: absolute; inset: 0; background: linear-gradient(122deg, rgba(0, 174, 239, 0) 40.8%, var(--cyan) 86.2%); mix-blend-mode: multiply; }
   .q-contact-copy { padding-left: 53px; max-width: 434px; padding-top: 140px; }
