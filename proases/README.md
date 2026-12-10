@@ -1,6 +1,6 @@
 # Proases · maqueta interactiva
 
-Publicada en maquetas.colabstudio.cl/proases (ver el README de la raíz para el despliegue).
+Publicada en maquetas.colabstudio.cl/proases (ver el README de la raíz para la publicación).
 
 Maqueta navegable del sitio de Proases Ingeniería, construida por Colab.Studio a partir del diseño en Figma ("Sitio Proases").
 
@@ -25,12 +25,7 @@ npm run dev
 
 ## Formulario de contacto
 
-Sin configuración, el formulario valida los campos y simula el envío.
-Para que llegue a un correo real:
-
-1. Crear una access key gratis en https://web3forms.com con el correo de destino.
-2. En Vercel → Settings → Environment Variables (del proyecto `maquetas`): `PUBLIC_WEB3FORMS_KEY = <la key>`.
-3. Volver a desplegar.
+Sin configuración, el formulario valida los campos y simula el envío. Para que llegue a un correo real, ver el README de la raíz (variable `WEB3FORMS_KEY`).
 
 ## Contenido
 
