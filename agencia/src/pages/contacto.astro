@@ -43,9 +43,17 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     </form>
 
     <div class="vcard" data-reveal>
-      <div class="qr"><img src={`${b}/svg/vcard-iso.svg`} alt="Código QR con la VCard de Iso Valencia" width="89" height="89" /></div>
-      <p class="h3 pink">¡O más simple! escanea nuestra VCard</p>
-      <p class="body pink"><strong>¿Te gusta y quieres una VCard? 😏</strong><br />Agendemos y te regalamos una 🫶🏽</p>
+      <p class="h3 pink">¡O más simple! escanea mi VCard</p>
+      <a class="vc" href="https://www.behance.net/isoovalencia" target="_blank" rel="noopener" aria-label="VCard de Iso Valencia, Colab.Studio. Abre su Behance">
+        <span class="vc-qr"><img src={`${b}/svg/vcard-iso.svg`} alt="Código QR con la VCard de Iso Valencia" width="120" height="120" /></span>
+        <span class="vc-body">
+          <img class="vc-logo" src={`${b}/img/colab-logo-crema.webp`} alt="Colab.Studio" width="400" height="174" />
+          <span class="vc-name">Iso Valencia</span>
+          <span class="vc-role">Diseño, branding y fotografía</span>
+          <span class="vc-links"><span>iso@colabstudio.cl</span><span>Behance ↗</span></span>
+        </span>
+      </a>
+      <p class="body pink"><strong>¿Te gusta y quieres una VCard? 😏</strong><br />Conversemos y te hago una 🫶🏽</p>
     </div>
   </section>
 </Base>
@@ -73,8 +81,22 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   .c-send { display: grid; justify-items: center; gap: 14px; margin-top: clamp(30px, 4vw, 70px); }
   .c-send :global(.btn) { min-width: 270px; justify-content: center; }
   .vcard { display: grid; justify-items: center; gap: 20px; text-align: center; }
-  .qr { width: 103px; aspect-ratio: 1; padding: 7px; background: var(--pink); border: 1px solid var(--ink); border-radius: 10px; transition: transform 0.5s var(--ease); }
-  .qr:hover { transform: rotate(-4deg) scale(1.08); }
-  .qr img { width: 100%; height: auto; background: #fff; padding: 5px; border-radius: 4px; }
-  @media (max-width: 800px) { .c-row { grid-template-columns: 1fr; } .c-mail { justify-self: start; } }
+  /* VCard con la identidad de Colab.Studio: negro, crema, coral, Archivo */
+  .vc {
+    --c-negro: #161615; --c-crema: #fcf9e8; --c-coral: #dd6666;
+    display: flex; align-items: center; gap: clamp(20px, 2vw, 32px);
+    padding: clamp(18px, 1.6vw, 28px); border-radius: 18px;
+    background: var(--c-negro); color: var(--c-crema);
+    font-family: 'Archivo Variable', 'Archivo', sans-serif; font-stretch: 100%;
+    text-align: left; transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+  }
+  .vc:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 24px 50px rgba(22, 22, 21, 0.25); }
+  .vc-qr { flex: none; width: clamp(110px, 7.4vw, 140px); aspect-ratio: 1; padding: 10px; background: var(--c-crema); border-radius: 10px; }
+  .vc-qr img { width: 100%; height: 100%; display: block; }
+  .vc-body { display: grid; gap: 4px; min-width: 0; }
+  .vc-logo { width: clamp(84px, 5.8vw, 110px); height: auto; margin-bottom: 14px; }
+  .vc-name { font-size: clamp(1.1rem, 1.25vw, 24px); font-weight: 600; letter-spacing: -0.01em; }
+  .vc-role { font-size: var(--fs-sm); opacity: 0.75; }
+  .vc-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font-size: var(--fs-sm); color: var(--c-coral); }
+  @media (max-width: 800px) { .c-row { grid-template-columns: 1fr; } .c-mail { justify-self: start; } .vc { flex-direction: column; align-items: flex-start; } }
 </style>
