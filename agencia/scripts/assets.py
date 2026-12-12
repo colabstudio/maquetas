@@ -4,6 +4,7 @@ raw/  : archivos bajados de las URLs del MCP de Figma (nombre = hash del asset)
 exp/  : renders 2x de grupos compuestos (manos, corazón, etc.), exportados desde Figma
 Las URLs de Figma vencen a los 7 días; las imágenes ya quedan en public/.
 Uso: python3 scripts/assets.py <dir_figma>
+Las imágenes de proyectos (p-*.webp), team-iso y colab-logo-crema salen del portafolio de Iso, no del Figma.
 """
 import os, sys, shutil
 import numpy as np
@@ -19,7 +20,6 @@ RASTER = {
   # Home
   '1bc2837d': ('hero-bg', 1920), '9fb85255': ('hero-circle', 900),
   '71c67d34': ('hand-fist', 700), 'a8bc24e5': ('hand-rock', 800), 'cbe1eb8b': ('hand-point', 500),
-  'a3355ba7': ('slide-faunimals', 2000), '54285759': ('slide-sintoniza', 2000),
   '69af5d90': ('video-bernardo', 1920), 'd80d958c': ('tgf-bg', 1600), '6425b15a': ('tgf-logo', 600),
   '94565f48': ('gradient', 1400), 'ccf39770': ('pill-1', 500), '12e1febc': ('pill-2', 500),
   '0cd076c7': ('avatar-ricardo', 200), '33538ead': ('avatar-alexandra', 200),
@@ -28,13 +28,12 @@ RASTER = {
   '397119df': ('logo-travel', 294), 'bb046028': ('logo-faunimals', 140), 'c80a9ece': ('logo-firefly', 159),
   # Servicios / Nosotros
   '6b2f6106': ('serv-1', 1600), 'c1104b93': ('serv-2', 1600), '101bc3b1': ('serv-3', 1600), '8d50c4c6': ('serv-4', 1600),
-  '968d97ce': ('team-bernardo', 1400), '60a1ad7f': ('clients-1', 965), '24d89a0b': ('clients-2', 955),
+  '60a1ad7f': ('clients-1', 965), '24d89a0b': ('clients-2', 955),
 
   '6c687ca4': ('partner-adobe', 400), '8dcc3a84': ('partner-gg', 600), '56a7c547': ('partner-chatgpt', 400),
   'bbe888da': ('partner-linkedin', 400), 'b4f5c365': ('partner-windsor', 200), 'fc22a07c': ('powerhand', 442),
   # Proyectos
-  '5ffac284': ('proj-gasco', 1600), '1e7e0d07': ('proj-faunimals', 1600), 'fb92924d': ('proj-sintoniza', 1400),
-  '915dc1b3': ('proj-time', 1600), '39acce33': ('reel', 1920), '62e5c791': ('gasco-laptop', 1280),
+  '39acce33': ('reel', 1920),
   'e7950b56': ('fill-otros', 1024),
   # Think & Grow
   '6d3f83c4': ('post-ia', 1600), 'd9335e1c': ('post-1', 1200), '15bef62c': ('post-2', 1200), '77edee1e': ('post-3', 1200),

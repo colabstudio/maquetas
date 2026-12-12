@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import GrowthCard from '../../components/GrowthCard.astro';
 import { projects } from '../../data/site.js';
 
 export function getStaticPaths() {
@@ -10,10 +9,6 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const others = projects.filter((o) => o.slug !== p.slug);
-const hero = p.hero ?? p.img;
-const tags = p.allTags ?? p.tags;
-// Galería: el Figma trae marcos vacíos; se llenan con las imágenes disponibles del proyecto
-const g = [p.img, hero, p.img, hero, p.img];
 ---
 
 <Base title={p.client} description={p.lede}>
@@ -22,42 +17,22 @@ const g = [p.img, hero, p.img, hero, p.img];
       <h1 class="h1 pink-2" data-rise>{p.client}</h1>
       <p class="h2" data-split>{p.lede}</p>
       <figure class="case-hero" data-reveal>
-        <img src={`${b}/img/${hero}.webp`} alt={`Proyecto ${p.client}`} data-parallax="0.06" />
+        <img src={`${b}/img/${p.img}.webp`} alt={`Proyecto ${p.client}`} data-parallax="0.05" />
       </figure>
-      <ul class="case-tags">{tags.map((t) => <li class="tag">{t}</li>)}</ul>
+      <ul class="case-tags">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul>
     </header>
 
-    <section class="case-context wrap-narrow">
-      <h2 class="h3 pink-2">Contexto</h2>
-      <div class="h3" data-reveal>{p.context.map((c) => <p>{c}</p>)}</div>
-    </section>
-
     <section class="case-gallery wrap">
-      <div class="g2">
-        <figure class="ph" data-reveal><img src={`${b}/img/${g[0]}.webp`} alt="" loading="lazy" style="object-position: 20% 50%" /></figure>
-        <figure class="ph" data-reveal><img src={`${b}/img/${g[1]}.webp`} alt="" loading="lazy" style="object-position: 80% 50%" /></figure>
-      </div>
-      <div class="grad-card case-team" data-reveal>
-        <p class="h3">{p.client} &amp; 2mas:</p>
-        <p class="h1">{p.teamTitle}</p>
-        <p class="h2">{p.teamText}</p>
-      </div>
-      <div class="case-body lead">
-        {p.body.map((t) => <p data-reveal>{t}</p>)}
-      </div>
-      <div class="case-services">
-        <p class="lead pink-2">Servicios asociados al proyecto:</p>
-        <ul>{p.services.map((s) => <li class="tag" data-reveal>{s}</li>)}</ul>
-      </div>
+      {p.gallery.map((g, i) => (
+        <figure class:list={['ph', p.tall ? 'half' : 'full']} data-reveal><img src={`${b}/img/${g}.webp`} alt="" loading="lazy" /></figure>
+      ))}
+      {p.tall && <figure class="ph tall" data-reveal><img src={`${b}/img/${p.tall}.webp`} alt="Versión móvil" loading="lazy" /></figure>}
     </section>
 
-    <section class="case-gallery-2 wrap">
-      <figure class="ph wide" data-reveal><img src={`${b}/img/${g[2]}.webp`} alt="" loading="lazy" data-parallax="0.06" /></figure>
-      <div class="g-left">
-        <figure class="ph" data-reveal><img src={`${b}/img/${g[3]}.webp`} alt="" loading="lazy" style="object-position: 30% 40%" /></figure>
-        <GrowthCard size="lg" class="case-growth" />
-      </div>
-      <figure class="ph tall" data-reveal><img src={`${b}/img/${g[4]}.webp`} alt="" loading="lazy" style="object-position: 65% 50%" /></figure>
+    <section class="case-services">
+      <p class="lead pink-2">Servicios asociados al proyecto:</p>
+      <ul>{p.services.map((s) => <li class="tag" data-reveal>{s}</li>)}</ul>
+      <p class="small case-credit">Diseño: <a href="https://www.behance.net/isoovalencia" target="_blank" rel="noopener">Iso Valencia · Colab.Studio</a></p>
     </section>
   </article>
 
@@ -71,28 +46,24 @@ const g = [p.img, hero, p.img, hero, p.img];
 
 <style>
   .case-head { padding-top: clamp(130px, 17.4vw, 330px); display: grid; gap: clamp(16px, 1.6vw, 30px); }
-  .case-hero { margin-top: clamp(50px, 5.3vw, 100px); border-radius: var(--radius); overflow: hidden; aspect-ratio: 1420 / 650; }
+  .case-hero { margin-top: clamp(50px, 5.3vw, 100px); border-radius: var(--radius); overflow: hidden; aspect-ratio: 1420 / 800; }
   .case-hero img { width: 100%; height: 100%; object-fit: cover; }
   .case-tags { display: flex; flex-wrap: wrap; gap: 20px; margin: clamp(40px, 5.3vw, 100px) auto 0; width: min(100%, 1131px); }
-  .case-context { display: grid; grid-template-columns: minmax(150px, 267px) 1fr; gap: 20px; padding: clamp(70px, 7vw, 135px) 0; }
-  .case-context div { display: grid; gap: 1.1em; }
-  .case-gallery { display: grid; gap: 20px; }
-  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .ph { border-radius: var(--radius); overflow: hidden; background: var(--grey); aspect-ratio: 700 / 650; }
+  .case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: clamp(70px, 7vw, 135px); }
+  .ph { border-radius: var(--radius); overflow: hidden; background: var(--grey); }
   .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-  .ph:hover img { transform: scale(1.04); }
-  .case-team { padding: clamp(50px, 7.9vw, 150px) clamp(30px, 6.3vw, 120px); display: grid; gap: 0.3em; }
-  .case-team .h2 { margin-top: 1em; max-width: 1133px; }
-  .case-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: min(100%, 1131px); margin: clamp(60px, 5.3vw, 100px) auto 0; }
-  .case-services { width: min(100%, 1131px); margin: clamp(50px, 5.3vw, 100px) auto clamp(80px, 8vw, 150px); display: grid; gap: clamp(26px, 2.6vw, 50px); }
+  .ph:hover img { transform: scale(1.03); }
+  .ph.full { grid-column: 1 / -1; }
+  .ph.half { grid-column: 1; }
+  .ph.tall { grid-column: 2; grid-row: 1 / span 2; }
+  .ph.tall { background: #e9e7df; display: grid; place-items: center; padding: clamp(24px, 3vw, 60px); }
+  .ph.tall img { width: auto; max-width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,.2); }
+  .case-services { width: min(100% - 2 * var(--gutter), 1131px); margin: clamp(70px, 6vw, 120px) auto clamp(80px, 8vw, 150px); display: grid; gap: clamp(26px, 2.6vw, 50px); }
   .case-services ul { display: flex; flex-wrap: wrap; gap: 20px; }
+  .case-credit a { color: var(--pink-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; transition: text-decoration-color 0.3s; }
+  .case-credit a:hover { text-decoration-color: currentColor; }
 
-  .case-gallery-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: clamp(100px, 10vw, 190px); }
-  .ph.wide { grid-column: 1 / -1; aspect-ratio: 1419 / 650; }
-  .g-left { display: grid; gap: 20px; align-content: start; }
-  .ph.tall { aspect-ratio: auto; height: 100%; min-height: 400px; }
-
-  .others { position: relative; padding-bottom: clamp(60px, 6vw, 110px); overflow: hidden; }
+  .others { position: relative; padding-bottom: clamp(60px, 6vw, 110px); overflow-x: clip; }
   .others-title {
     font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: var(--fs-xl); line-height: 0.95;
     width: min(100% - 2 * var(--gutter), 1131px); margin: 0 auto;
@@ -102,7 +73,7 @@ const g = [p.img, hero, p.img, hero, p.img];
   .others-lane::-webkit-scrollbar { display: none; }
   :global(.others-card) { flex: none; width: min(80vw, 701px); scroll-snap-align: start; }
   @media (max-width: 800px) {
-    .case-context, .case-body, .g2, .case-gallery-2 { grid-template-columns: 1fr; }
-    .ph.tall { min-height: 0; aspect-ratio: 700 / 650; }
+    .case-gallery { grid-template-columns: 1fr; }
+    .ph.half, .ph.tall { grid-column: auto; grid-row: auto; }
   }
 </style>

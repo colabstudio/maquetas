@@ -5,16 +5,16 @@ import TgfBanner from '../../components/TgfBanner.astro';
 import Icon from '../../components/Icon.astro';
 import { projects, projectFilters } from '../../data/site.js';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
-// Orden del Figma: izquierda Gasco y Faunimals, derecha Sintoniza y Time
+// Grilla del Figma: dos columnas, la derecha 145 px más abajo
 const by = (s) => projects.find((p) => p.slug === s);
-const left = [by('gasco'), by('faunimals')];
-const right = [by('sintoniza'), by('time')];
+const left = [by('nueve-5'), by('nemergy')];
+const right = [by('casa-monedas'), by('anzus')];
 ---
 
 <Base title="Proyectos" description="Proyectos de Más Más: branding, entornos digitales, IA y growth.">
   <section class="p-hero">
     <h1 class="p-mega hscroll" data-hscroll>Proyectos</h1>
-    <img class="p-brain" src={`${b}/img/proy-cerebro.webp`} alt="" aria-hidden="true" data-speed="0.35" />
+    <img class="p-brain" src={`${b}/img/proy-cerebro.webp`} alt="" aria-hidden="true" data-speed="0.9" />
     <div class="p-intro wrap-narrow">
       <p class="h1 pink-2" data-split>Impulsando crecimiento e innovación.</p>
       <p class="h3" data-reveal>Estamos comprometidos en guiarte a través de las complejidades de la transformación digital, desbloqueando así nuevos caminos para que tu negocio prospere.</p>
@@ -46,7 +46,7 @@ const right = [by('sintoniza'), by('time')];
 </Base>
 
 <style>
-  .p-hero { position: relative; padding-top: clamp(110px, 12.8vw, 243px); overflow: hidden; }
+  .p-hero { position: relative; padding-top: clamp(110px, 12.8vw, 243px); overflow-x: clip; }
   .p-mega {
     font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: clamp(5rem, 18.4vw, 350px); line-height: 1; white-space: nowrap;
     background: linear-gradient(100deg, var(--pink-2) 1%, var(--lilac) 99%); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -58,7 +58,7 @@ const right = [by('sintoniza'), by('time')];
   .p-filters { display: flex; flex-wrap: wrap; gap: clamp(10px, 1vw, 20px); margin-top: 10px; }
   .p-filters .tag { font-size: clamp(0.8rem, 0.85vw, 16px); cursor: pointer; }
 
-  .p-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 701px)); justify-content: center; column-gap: clamp(20px, 5.3vw, 100px); width: min(100% - 2 * clamp(20px, 5vw, 198px), 1502px); margin: 0 auto; padding: clamp(110px, 15.8vw, 300px) 0 clamp(80px, 8vw, 150px); position: relative; }
+  .p-grid { z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 701px)); justify-content: center; column-gap: clamp(20px, 5.3vw, 100px); width: min(100% - 2 * clamp(20px, 5vw, 198px), 1502px); margin: 0 auto; padding: clamp(110px, 15.8vw, 300px) 0 clamp(80px, 8vw, 150px); position: relative; }
   .p-col { display: grid; gap: clamp(80px, 7.9vw, 150px); align-content: start; }
   .p-col-r { padding-top: clamp(60px, 7.6vw, 145px); }
   .p-empty { grid-column: 1 / -1; text-align: center; }

@@ -44,15 +44,15 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 
     <div class="vcard" data-reveal>
       <p class="h3 pink">¡O más simple! escanea mi VCard</p>
-      <a class="vc" href="https://www.behance.net/isoovalencia" target="_blank" rel="noopener" aria-label="VCard de Iso Valencia, Colab.Studio. Abre su Behance">
+      <div class="vc">
         <span class="vc-qr"><img src={`${b}/svg/vcard-iso.svg`} alt="Código QR con la VCard de Iso Valencia" width="120" height="120" /></span>
         <span class="vc-body">
           <img class="vc-logo" src={`${b}/img/colab-logo-crema.webp`} alt="Colab.Studio" width="400" height="174" />
           <span class="vc-name">Iso Valencia</span>
-          <span class="vc-role">Diseño, branding y fotografía</span>
-          <span class="vc-links"><span>iso@colabstudio.cl</span><span>Behance ↗</span></span>
+          <span class="vc-role">Diseño UI y branding</span>
+          <span class="vc-links"><a href="mailto:iso@colabstudio.cl">iso@colabstudio.cl</a><a href="https://www.behance.net/isoovalencia" target="_blank" rel="noopener">Behance ↗</a></span>
         </span>
-      </a>
+      </div>
       <p class="body pink"><strong>¿Te gusta y quieres una VCard? 😏</strong><br />Conversemos y te hago una 🫶🏽</p>
     </div>
   </section>
@@ -98,5 +98,7 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   .vc-name { font-size: clamp(1.1rem, 1.25vw, 24px); font-weight: 600; letter-spacing: -0.01em; }
   .vc-role { font-size: var(--fs-sm); opacity: 0.75; }
   .vc-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font-size: var(--fs-sm); color: var(--c-coral); }
+  .vc-links a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; transition: text-decoration-color 0.3s; }
+  .vc-links a:hover, .vc-links a:focus-visible { text-decoration-color: currentColor; }
   @media (max-width: 800px) { .c-row { grid-template-columns: 1fr; } .c-mail { justify-self: start; } .vc { flex-direction: column; align-items: flex-start; } }
 </style>
