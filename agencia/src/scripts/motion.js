@@ -328,7 +328,7 @@ function initBlog() {
 function initPost() {
   const save = document.querySelector('[data-save]');
   if (save) {
-    const key = `masmas:save:${location.pathname}`;
+    const key = `agencia:save:${location.pathname}`;
     let saved = false;
     try { saved = localStorage.getItem(key) === '1'; } catch {}
     const paint = () => { save.classList.toggle('is-saved', saved); save.querySelector('span').textContent = saved ? 'Guardado' : 'Guardar para después'; save.setAttribute('aria-pressed', String(saved)); };

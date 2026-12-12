@@ -6,7 +6,7 @@ Maquetas interactivas para presentar a clientes. Cada carpeta es un sitio y se p
 | Carpeta | URL |
 |---|---|
 | `proases/` | maquetas.colabstudio.cl/proases |
-| `masmas/` | maquetas.colabstudio.cl/masmas |
+| `agencia/` | maquetas.colabstudio.cl/agencia |
 
 La raíz (`maquetas.colabstudio.cl`) redirige a colabstudio.cl, para que no se vea un listado de clientes. Todo sale con `noindex`.
 

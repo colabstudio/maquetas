@@ -1,6 +1,6 @@
 # Más Más (++) · maqueta interactiva
 
-Publicada en maquetas.colabstudio.cl/masmas (ver el README de la raíz para la publicación).
+Publicada en maquetas.colabstudio.cl/agencia (ver el README de la raíz para la publicación).
 
 Maqueta navegable del sitio de Más Más, construida por Colab.Studio a partir del diseño en Figma ("Sitio ++").
 

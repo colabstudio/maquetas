@@ -100,7 +100,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  background: url('/masmas/img/grain.webp') center / 1100px auto repeat;
+  background: url('/agencia/img/grain.webp') center / 1100px auto repeat;
   mix-blend-mode: overlay;
   opacity: 0.22;
   animation: grain 1.2s steps(4) infinite;
@@ -214,7 +214,7 @@ button.tag:hover, button.tag.is-active { background: var(--cream); color: var(--
   border-radius: var(--radius);
   overflow: hidden;
   color: var(--ink);
-  background: url('/masmas/img/gradient.webp') center / cover;
+  background: url('/agencia/img/gradient.webp') center / cover;
 }
 
 /* ---------- Reveal ---------- */

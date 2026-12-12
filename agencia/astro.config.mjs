@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
-// Se publica en maquetas.colabstudio.cl/masmas
+// Se publica en maquetas.colabstudio.cl/agencia
 export default defineConfig({
   site: 'https://maquetas.colabstudio.cl',
-  base: '/masmas',
-  outDir: '../dist/masmas',
+  base: '/agencia',
+  outDir: '../dist/agencia',
   trailingSlash: 'ignore',
 });
