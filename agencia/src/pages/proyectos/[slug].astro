@@ -62,8 +62,8 @@ const g = [p.img, hero, p.img, hero, p.img];
   </article>
 
   <section class="others" aria-labelledby="others-t">
-    <h2 id="others-t" class="others-title" data-rise>Otros proyectos</h2>
-    <div class="others-lane" data-drag>
+    <h2 id="others-t" class="others-title">Otros proyectos</h2>
+    <div class="others-lane" data-drag data-cover="200">
       {others.map((o) => <ProjectCard p={o} class="others-card" />)}
     </div>
   </section>
@@ -98,7 +98,7 @@ const g = [p.img, hero, p.img, hero, p.img];
     width: min(100% - 2 * var(--gutter), 1131px); margin: 0 auto;
     background: url('/agencia/img/fill-otros.webp') center / cover; -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .others-lane { display: flex; gap: clamp(30px, 7.9vw, 150px); overflow-x: auto; padding: 0 var(--gutter) 20px; margin-top: clamp(-90px, -4vw, -30px); scrollbar-width: none; cursor: grab; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .others-lane { position: relative; z-index: 1; display: flex; gap: clamp(30px, 7.9vw, 150px); overflow-x: auto; padding: 0 var(--gutter) 20px; margin-top: clamp(-90px, -4vw, -30px); scrollbar-width: none; cursor: grab; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
   .others-lane::-webkit-scrollbar { display: none; }
   :global(.others-card) { flex: none; width: min(80vw, 701px); scroll-snap-align: start; }
   @media (max-width: 800px) {

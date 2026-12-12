@@ -17,7 +17,7 @@ os.makedirs(f'{OUT}/img', exist_ok=True); os.makedirs(f'{OUT}/svg', exist_ok=Tru
 # hash (8 primeros) -> (nombre, ancho máximo)
 RASTER = {
   # Home
-  '1bc2837d': ('hero-bg', 1920), 'a76d1efa': ('grain', 1100), '9fb85255': ('hero-circle', 900),
+  '1bc2837d': ('hero-bg', 1920), '9fb85255': ('hero-circle', 900),
   '71c67d34': ('hand-fist', 700), 'a8bc24e5': ('hand-rock', 800), 'cbe1eb8b': ('hand-point', 500),
   'a3355ba7': ('slide-faunimals', 2000), '54285759': ('slide-sintoniza', 2000),
   '69af5d90': ('video-bernardo', 1920), 'd80d958c': ('tgf-bg', 1600), '6425b15a': ('tgf-logo', 600),
@@ -29,13 +29,13 @@ RASTER = {
   # Servicios / Nosotros
   '6b2f6106': ('serv-1', 1600), 'c1104b93': ('serv-2', 1600), '101bc3b1': ('serv-3', 1600), '8d50c4c6': ('serv-4', 1600),
   '968d97ce': ('team-bernardo', 1400), '60a1ad7f': ('clients-1', 965), '24d89a0b': ('clients-2', 955),
-  'c6dc89c9': ('fill-servicios', 1024),
+
   '6c687ca4': ('partner-adobe', 400), '8dcc3a84': ('partner-gg', 600), '56a7c547': ('partner-chatgpt', 400),
   'bbe888da': ('partner-linkedin', 400), 'b4f5c365': ('partner-windsor', 200), 'fc22a07c': ('powerhand', 442),
   # Proyectos
   '5ffac284': ('proj-gasco', 1600), '1e7e0d07': ('proj-faunimals', 1600), 'fb92924d': ('proj-sintoniza', 1400),
   '915dc1b3': ('proj-time', 1600), '39acce33': ('reel', 1920), '62e5c791': ('gasco-laptop', 1280),
-  'e7950b56': ('fill-otros', 1024), 'f91fdb4b': ('fill-articulos', 1024),
+  'e7950b56': ('fill-otros', 1024),
   # Think & Grow
   '6d3f83c4': ('post-ia', 1600), 'd9335e1c': ('post-1', 1200), '15bef62c': ('post-2', 1200), '77edee1e': ('post-3', 1200),
   '8ecd4ab0': ('post-4', 1200), '096def4b': ('post-5', 1200), '39e4cf98': ('post-6', 1200), 'c8410813': ('post-7', 1200),
@@ -73,7 +73,7 @@ by8 = {f[:8]: f for f in os.listdir(raw)}
 for h, (name, w) in RASTER.items():
     im = Image.open(os.path.join(raw, by8[h]))
     if h in CROPS: im = im.crop(CROPS[h])
-    q = 70 if name == 'grain' else 82
+    q = 82
     save(im, name, w, q)
 for name, w in EXPORTS.items():
     save(color_to_alpha(Image.open(os.path.join(SRC, 'exp', name + '.png'))), name, w)

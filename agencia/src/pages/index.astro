@@ -136,7 +136,7 @@ const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asan
       <p class="h3" data-split>Sea cual sea el problema de tu negocio, no solo vamos a transformar tus debilidades operativas en oportunidades, sino que también te vamos a mostrar cómo aprovechar al máximo tu marketing, tu producto y la automatización.</p>
       <div data-reveal><Btn href="/servicios">Revisa todos nuestros servicios</Btn></div>
     </div>
-    <img class="heart" src={`${b}/img/heart-hands.webp`} alt="Manos formando un corazón: ayudamos a todos los que lo necesiten" loading="lazy" data-reveal />
+    <img class="heart" src={`${b}/img/heart-hands.webp`} alt="Manos formando un corazón: ayudamos a todos los que lo necesiten" loading="lazy" />
   </section>
 
   <!-- Video -->
@@ -152,9 +152,9 @@ const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asan
     <img class="curve curve-b" src={`${b}/svg/curve-2.svg`} alt="" aria-hidden="true" />
     <p class="h2 voices-lede wrap-narrow" data-reveal>
       Así que despreocúpate. Nuestro trabajo es
-      <span class="pill" tabindex="0" data-tip="Mauricio, armando la estrategia"><span><img src={`${b}/img/pill-1.webp`} alt="" /></span></span>
+      <span class="pill" tabindex="0" aria-describedby="tip-1"><span class="pill-img"><img class="p1" src={`${b}/img/pill-1.webp`} alt="" /></span><span class="tip" role="tooltip" id="tip-1"><span>“Entienden y interpretan tus necesidades, y te acompañan en el desarrollo de la estrategia.”</span><strong>Mauricio</strong></span></span>
       acompañarte para llevar tu negocio al siguiente
-      <span class="pill" tabindex="0" data-tip="Jorge, en plena sesión de fotos 📸"><span><img src={`${b}/img/pill-2.webp`} alt="" /></span></span>
+      <span class="pill" tabindex="0" aria-describedby="tip-2"><span class="pill-img"><img class="p2" src={`${b}/img/pill-2.webp`} alt="" /></span><span class="tip" role="tooltip" id="tip-2"><span>“Su visión crítica brinda perspectivas únicas. ¡Los recomiendo!”</span><strong>Jorge</strong></span></span>
       nivel.
     </p>
     <p class="voices-note body"><img src={`${b}/svg/curve-3.svg`} alt="" aria-hidden="true" />la foto tiene un comentario 🪄</p>
@@ -264,7 +264,7 @@ const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asan
   .path.rev .path-copy { order: 2; }
 
   /* Problema + corazón */
-  .problem { position: relative; padding-top: clamp(60px, 5vw, 100px); background: linear-gradient(180deg, var(--ink) 40%, #0d1e83 100%); overflow: hidden; }
+  .problem { position: relative; padding-top: clamp(60px, 5vw, 100px); background: linear-gradient(180deg, var(--ink) 40%, #0d1e83 100%); overflow: hidden; margin-bottom: calc(-1 * clamp(40px, 8vw, 150px)); }
   .problem-copy { position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; gap: clamp(30px, 2.6vw, 50px); }
   .rings { position: absolute; width: clamp(200px, 25.7vw, 489px); }
   .rings-l { left: -8%; top: 0; width: clamp(180px, 23.5vw, 446px); }
@@ -272,7 +272,7 @@ const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asan
   .heart { width: 82vw; max-width: none; margin: clamp(40px, 6vw, 120px) 0 0 9vw; position: relative; }
 
   /* Video */
-  .video { position: relative; aspect-ratio: 1920 / 1080; max-height: 100svh; width: 100%; overflow: hidden; }
+  .video { position: relative; z-index: 2; aspect-ratio: 1920 / 1080; max-height: 100svh; width: 100%; overflow: hidden; }
   .video img { width: 100%; height: 100%; object-fit: cover; transition: transform 6s linear; }
   .video.is-playing img { transform: scale(1.18) !important; }
   .play { position: absolute; left: 50%; top: 50%; width: clamp(90px, 10.2vw, 193px); translate: -50% -50%; transition: transform 0.5s var(--ease); }
@@ -283,17 +283,23 @@ const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asan
   /* Testimonios */
   .voices { position: relative; padding: clamp(110px, 11.5vw, 220px) 0 clamp(60px, 6vw, 110px); text-align: center; overflow: hidden; }
   .voices-lede { margin-top: clamp(60px, 7vw, 135px); }
-  .pill { display: inline-block; vertical-align: middle; position: relative; cursor: help; }
-  .pill > span { display: block; width: 3.46em; height: 0.86em; border-radius: 30px; overflow: hidden; transition: width 0.5s var(--ease); }
-  .pill img { width: 100%; height: 100%; object-fit: cover; }
-  .pill:hover > span, .pill:focus-visible > span { width: 5em; }
-  .pill::after {
-    content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 8px;
-    padding: 8px 14px; border-radius: 12px; background: var(--yellow-2); color: var(--ink);
-    font-family: var(--f-body); font-size: var(--fs-sm); white-space: nowrap; opacity: 0; pointer-events: none;
-    transition: opacity 0.3s, translate 0.4s var(--ease);
+  .pill { display: inline-block; vertical-align: middle; position: relative; cursor: help; margin: 0 0.12em; outline: none; }
+  .pill-img { position: relative; display: block; width: 3.46em; height: 0.86em; border-radius: 30px; overflow: hidden; transition: transform 0.5s var(--ease); }
+  /* Encuadre del Figma: la foto es más grande que la píldora y se corre para mostrar la cara */
+  .pill-img img { position: absolute; max-width: none; }
+  .pill-img .p1 { width: 118.5%; height: 339.5%; left: -9.25%; top: -39.7%; object-fit: cover; }
+  .pill-img .p2 { width: 100%; height: 160.5%; left: 0; top: -34.9%; object-fit: cover; }
+  .pill:hover .pill-img, .pill:focus-visible .pill-img { transform: scale(1.12); }
+  .tip {
+    position: absolute; left: 50%; bottom: calc(100% + 16px); z-index: 5; width: min(80vw, 340px);
+    display: grid; gap: 10px; padding: 18px 20px; border-radius: 16px; background: var(--cream); color: var(--ink);
+    font-family: var(--f-body); font-size: var(--fs-sm); line-height: 1.35; text-align: left;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    opacity: 0; translate: -50% 10px; pointer-events: none; transition: opacity 0.35s, translate 0.45s var(--ease);
   }
-  .pill:hover::after, .pill:focus-visible::after { opacity: 1; translate: -50% 0; }
+  .tip::after { content: ''; position: absolute; left: 50%; top: 100%; translate: -50% 0; border: 9px solid transparent; border-top-color: var(--cream); }
+  .tip strong { font-family: var(--f-display); font-stretch: 125%; font-weight: 600; color: var(--pink); }
+  .pill:hover .tip, .pill:focus-visible .tip { opacity: 1; translate: -50% 0; }
   .curve { position: absolute; pointer-events: none; }
   .curve-a { left: -14.6%; top: 56%; width: 43.4%; }
   .curve-b { right: -10%; top: 41%; width: 43.4%; }

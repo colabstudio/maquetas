@@ -94,25 +94,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .grad-v { background: var(--grad-v); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* Grano (textura "indi" del Figma) */
-.grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  pointer-events: none;
-  background: url('/agencia/img/grain.webp') center / 1100px auto repeat;
-  mix-blend-mode: overlay;
-  opacity: 0.22;
-  animation: grain 1.2s steps(4) infinite;
-}
-body[data-theme='light'] .grain { opacity: 0.12; }
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-2%, 1%); }
-  50% { transform: translate(1%, -2%); }
-  75% { transform: translate(2%, 2%); }
-}
-
 /* ---------- Botones ---------- */
 .btn {
   --c: var(--cream);
@@ -222,7 +203,6 @@ html.js [data-reveal] { opacity: 0; transform: translateY(40px); }
 html.js [data-split] .w { display: inline-block; opacity: 0; transform: translateY(0.4em); }
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal], html.js [data-split] .w { opacity: 1; transform: none; }
-  .grain { animation: none; }
 }
 
 /* Sección CTA final */
@@ -237,3 +217,6 @@ body[data-theme='light'] .cta { background: linear-gradient(165deg, rgba(5, 46, 
 
 .icon { display: inline-block; flex: none; height: auto; overflow: visible; }
 body[data-header='blog'] main { padding-top: clamp(84px, 7.6vw, 145px); }
+
+/* Titulares que desbordan la pantalla (se mueven con el scroll) */
+.hscroll { white-space: nowrap; width: max-content; margin-left: var(--gutter); will-change: transform; }

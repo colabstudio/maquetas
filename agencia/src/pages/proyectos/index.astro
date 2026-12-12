@@ -1,18 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import GrowthCard from '../../components/GrowthCard.astro';
 import TgfBanner from '../../components/TgfBanner.astro';
 import Icon from '../../components/Icon.astro';
 import { projects, projectFilters } from '../../data/site.js';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
-const left = projects.filter((_, i) => i % 2 === 0);
-const right = projects.filter((_, i) => i % 2 === 1);
+// Orden del Figma: izquierda Gasco y Faunimals, derecha Sintoniza y Time
+const by = (s) => projects.find((p) => p.slug === s);
+const left = [by('gasco'), by('faunimals')];
+const right = [by('sintoniza'), by('time')];
 ---
 
 <Base title="Proyectos" description="Proyectos de Más Más: branding, entornos digitales, IA y growth.">
   <section class="p-hero">
-    <h1 class="p-mega" data-rise>Proyectos</h1>
+    <h1 class="p-mega hscroll" data-hscroll>Proyectos</h1>
     <img class="p-brain" src={`${b}/img/proy-cerebro.webp`} alt="" aria-hidden="true" data-float="16" />
     <div class="p-intro wrap-narrow">
       <p class="h1 pink-2" data-split>Impulsando crecimiento e innovación.</p>
@@ -29,14 +30,13 @@ const right = projects.filter((_, i) => i % 2 === 1);
     </div>
     <div class="p-col p-col-r">
       {right.map((p) => <ProjectCard p={p} />)}
-      <GrowthCard size="sm" class="p-growth" />
     </div>
     <p class="p-empty h3" data-empty hidden>Pronto sumaremos proyectos en esta categoría.</p>
   </section>
 
   <section class="reel">
     <h2 class="reel-title" data-rise>Revisa<br />nuestro<br />reel</h2>
-    <div class="reel-frame wrap" data-video data-reveal>
+    <div class="reel-frame wrap" data-video data-cover="260">
       <img src={`${b}/img/reel.webp`} alt="Fotograma del reel de Más Más" loading="lazy" />
       <button type="button" class="reel-play" aria-label="Reproducir reel"><Icon name="play" /></button>
     </div>
@@ -50,26 +50,25 @@ const right = projects.filter((_, i) => i % 2 === 1);
   .p-mega {
     font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: clamp(5rem, 18.4vw, 350px); line-height: 1; white-space: nowrap;
     background: linear-gradient(100deg, var(--pink-2) 1%, var(--lilac) 99%); -webkit-background-clip: text; background-clip: text; color: transparent;
-    width: max-content; margin-left: 50%; translate: -50% 0;
+    padding-bottom: 0.1em; position: relative; z-index: 2;
   }
-  .p-brain { position: absolute; left: 51%; top: clamp(70px, 14.3vw, 271px); width: clamp(180px, 31.9vw, 606px); z-index: 1; pointer-events: none; }
+  .p-brain { position: absolute; left: 51%; top: clamp(70px, 14.3vw, 271px); width: clamp(180px, 31.9vw, 606px); z-index: 0; pointer-events: none; }
   .p-intro { position: relative; z-index: 2; display: grid; gap: clamp(26px, 2.1vw, 40px); margin-top: clamp(-40px, 2.2vw, 42px); }
   .p-intro .h1 { max-width: 9em; }
   .p-filters { display: flex; flex-wrap: wrap; gap: clamp(10px, 1vw, 20px); margin-top: 10px; }
   .p-filters .tag { font-size: clamp(0.8rem, 0.85vw, 16px); cursor: pointer; }
 
-  .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5.3vw, 100px); padding: clamp(110px, 15.8vw, 300px) 0 clamp(80px, 8vw, 150px); position: relative; }
-  .p-col { display: grid; gap: clamp(90px, 9.5vw, 180px); align-content: start; }
+  .p-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 701px)); justify-content: center; column-gap: clamp(20px, 5.3vw, 100px); width: min(100% - 2 * clamp(20px, 5vw, 198px), 1502px); margin: 0 auto; padding: clamp(110px, 15.8vw, 300px) 0 clamp(80px, 8vw, 150px); position: relative; }
+  .p-col { display: grid; gap: clamp(80px, 7.9vw, 150px); align-content: start; }
   .p-col-r { padding-top: clamp(60px, 7.6vw, 145px); }
   .p-empty { grid-column: 1 / -1; text-align: center; }
-  :global(.p-growth) { min-height: clamp(380px, 29vw, 560px); }
 
   .reel { padding: clamp(60px, 6vw, 120px) 0 clamp(110px, 11vw, 210px); overflow: hidden; }
-  .reel-title {
+  .reel-title { position: relative; z-index: 0;
     font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: clamp(3.4rem, 15.8vw, 300px); line-height: 0.92; text-align: center;
     background: var(--grad-v); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 auto;
   }
-  .reel-frame { position: relative; margin-top: clamp(-150px, -7.4vw, -40px); border-radius: var(--radius); overflow: hidden; aspect-ratio: 1920 / 1052; box-shadow: 0 0 120px 20px rgba(255, 153, 171, 0.35); }
+  .reel-frame { position: relative; z-index: 1; margin-top: clamp(-150px, -7.4vw, -40px); border-radius: var(--radius); overflow: hidden; aspect-ratio: 1920 / 1052; box-shadow: 0 0 120px 20px rgba(255, 153, 171, 0.35); }
   .reel-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 6s linear; }
   .reel-frame.is-playing img { transform: scale(1.15); }
   .reel-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: clamp(90px, 9vw, 170px); transition: transform 0.5s var(--ease); }
