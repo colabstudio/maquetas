@@ -175,6 +175,22 @@ function initDepth() {
       on(root, 'pointerleave', () => gsap.to(layers, { x: 0, y: 0, duration: 1.2, ease: 'power3.out' }));
     });
   }
+  // Titulares más anchos que la pantalla: se desplazan hacia el lado con el scroll
+  $$('[data-hscroll]').forEach((el) => {
+    const dist = () => Math.max(0, el.scrollWidth - el.parentElement.clientWidth + parseFloat(getComputedStyle(el).marginLeft) * 2);
+    gsap.fromTo(el, { x: 0 }, {
+      x: () => -dist(), ease: 'none', immediateRender: false,
+      scrollTrigger: { trigger: el, start: 'clamp(top bottom)', end: 'clamp(bottom top)', scrub: 0.6, invalidateOnRefresh: true },
+    });
+  });
+  // Bloques que tapan un titular: entran desplazados y suben, así el texto se alcanza a leer antes de quedar detrás
+  $$('[data-cover]').forEach((el) => {
+    const amt = () => (parseFloat(el.dataset.cover) || 200) * Math.min(1, window.innerWidth / 1900);
+    gsap.fromTo(el, { y: () => amt() }, {
+      y: 0, ease: 'none', immediateRender: true,
+      scrollTrigger: { trigger: el, start: 'clamp(top bottom)', end: 'clamp(top 35%)', scrub: 0.6, invalidateOnRefresh: true },
+    });
+  });
   // Tachado ("Solo no sabes…")
   $$('[data-strike]').forEach((el) => {
     gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 80%' } });

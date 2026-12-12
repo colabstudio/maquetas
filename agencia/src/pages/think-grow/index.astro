@@ -76,8 +76,8 @@ const old = posts.filter((p) => p.old);
     </section>
 
     <section class="tg-old" aria-labelledby="old-t">
-      <h2 id="old-t" class="old-title" data-rise>Artículos anteriores</h2>
-      <div class="tg-lane old-lane" data-drag>
+      <h2 id="old-t" class="old-title hscroll" data-hscroll>Artículos anteriores</h2>
+      <div class="tg-lane old-lane" data-drag data-cover="160">
         {old.map((p) => <PostCard p={p} class="lane-item old-item" />)}
       </div>
     </section>
@@ -125,8 +125,8 @@ const old = posts.filter((p) => p.old);
 
   .tg-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(50px, 5vw, 90px) clamp(14px, 1.1vw, 20px); padding: clamp(80px, 7vw, 130px) 0; }
   .tg-old { padding-bottom: clamp(80px, 8vw, 150px); overflow: hidden; }
-  .old-title { font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: var(--fs-xl); line-height: 1; white-space: nowrap; margin-left: -1vw; background: url('/agencia/img/fill-articulos.webp') center / 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; width: max-content; }
-  .old-lane { margin-top: clamp(-50px, -2vw, -20px); }
+  .old-title { font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: var(--fs-xl); line-height: 1; background: linear-gradient(100deg, var(--pink-2) 0%, var(--lilac) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.1em; }
+  .old-lane { position: relative; z-index: 1; margin-top: clamp(-50px, -2vw, -20px); }
   :global(.old-item) { width: min(80vw, 600px); }
 
   @media (max-width: 1000px) {
