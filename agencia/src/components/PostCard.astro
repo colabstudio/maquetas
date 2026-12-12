@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+interface Props { p: any; variant?: 'card' | 'mini' | 'row' | 'related'; class?: string; filter?: boolean }
+const { p, variant = 'card', class: cls = '', filter = false } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = `${b}/think-grow/${p.slug}`;
+const meta = filter ? { 'data-post': '', 'data-cat': p.cat, 'data-text': `${p.title} ${p.excerpt} ${p.label}` } : {};
+---
+{variant === 'row' ? (
+  <a href={href} class:list={['prow', cls]} {...meta}>
+    <img src={`${b}/img/${p.img}.webp`} alt="" loading="lazy" width="100" height="100" />
+    <span>{p.title}</span>
+  </a>
+) : (
+  <article class:list={['post', `post-${variant}`, cls]} {...meta}>
+    <a href={href} class="post-img" tabindex="-1" aria-hidden="true"><img src={`${b}/img/${p.img}.webp`} alt="" loading="lazy" /></a>
+    <div class="post-body">
+      <div class="post-meta">
+        {variant !== 'mini' && <span class="post-tag">{p.label}</span>}
+        <span class="post-m"><Icon name="calendar" />{p.date}</span>
+        <span class="post-m"><Icon name="clock" />{p.read}{variant === 'mini' ? ' de lectura' : ''}</span>
+      </div>
+      <h3 class="post-title"><a href={href}>{p.title}</a></h3>
+      {variant === 'card' && <p class="post-ex">{p.excerpt}</p>}
+    </div>
+  </article>
+)}
+<style>
+  .post { display: grid; gap: clamp(16px, 1.6vw, 30px); align-content: start; color: inherit; }
+  .post-img { display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 1200 / 627; }
+  .post-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .post:hover .post-img img { transform: scale(1.05); }
+  .post-body { display: grid; gap: clamp(12px, 1.05vw, 20px); }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; color: var(--pink-2); font-size: clamp(0.8rem, 0.85vw, 16px); }
+  .post-tag { padding: 0.5em 1.6em; border: 1px solid currentColor; border-radius: 50px; }
+  .post-m { display: inline-flex; align-items: center; gap: 8px; }
+  .post-m :global(svg) { width: 1.2em; }
+  .post-title { font-family: var(--f-display); font-stretch: 125%; font-size: var(--fs-h3); line-height: 1.12; }
+  .post-title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease); }
+  .post:hover .post-title a { background-size: 100% 1px; }
+  .post-ex { font-size: var(--fs-sm); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .post-mini .post-title { font-size: var(--fs-sm); }
+  .post-mini .post-img { border-radius: 14px; }
+  .post-related { grid-template-columns: minmax(140px, 366px) 1fr; align-items: center; gap: 30px; padding-bottom: 25px; border-bottom: 1px solid var(--pink-2); }
+  .post-related .post-title { font-size: var(--fs-body); }
+  .post-related .post-img { aspect-ratio: 366 / 192; }
+  .prow { display: flex; align-items: center; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--pink-2); font-size: var(--fs-sm); line-height: 1.3; transition: color 0.3s; }
+  .prow img { width: clamp(64px, 5.3vw, 100px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; flex: none; transition: transform 0.6s var(--ease); }
+  .prow:hover img { transform: scale(1.06) rotate(-2deg); }
+  .prow:hover { color: var(--pink-2); }
+</style>

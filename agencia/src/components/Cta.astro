@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+interface Props { tone?: 'light' | 'dark'; }
+const { tone = 'dark' } = Astro.props;
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <h2 id="cta-title" class="h1" data-split>Es hora de avanzar al siguiente nivel</h2>
+  <div data-reveal>
+    <a href="mailto:hello@2m.lat" class:list={['mail lg', tone === 'light' && 'dark']}><Icon name="plane" /> hello@2m.lat</a>
+  </div>
+</section>
