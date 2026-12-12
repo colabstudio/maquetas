@@ -148,7 +148,7 @@ function initDepth() {
   });
   $$('[data-speed]').forEach((el) => {
     const s = parseFloat(el.dataset.speed);
-    gsap.to(el, { yPercent: s * 100, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.to(el, { yPercent: s * 100, ease: 'none', scrollTrigger: { trigger: el, start: 'clamp(top bottom)', end: 'clamp(bottom top)', scrub: true } });
   });
   $$('[data-float]').forEach((el, i) => {
     const amp = parseFloat(el.dataset.float) || 14;
@@ -406,16 +406,20 @@ function initContact() {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...data, access_key: key, subject: `Contacto web Más Más: ${data.name}` }),
+          body: JSON.stringify({ ...data, access_key: key, subject: `Contacto desde el portafolio: ${data.name}` }),
         });
         if (!res.ok) throw new Error('send');
+        form.reset();
+        status.textContent = '¡Gracias! Te escribo a la brevedad.';
       } else {
-        await new Promise((r) => setTimeout(r, 900)); // modo maqueta
+        // Sin servicio de envío: abre el correo con el mensaje listo para iso@colabstudio.cl
+        const d = Object.fromEntries(new FormData(form));
+        const body = `${d.message}\n\n${d.name}${d.company ? ` · ${d.company}` : ''}\n${d.email}`;
+        location.href = `mailto:iso@colabstudio.cl?subject=${encodeURIComponent(`Contacto desde el portafolio: ${d.name}`)}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Se abrió tu correo con el mensaje listo para enviar.';
       }
-      form.reset();
-      status.textContent = '¡Gracias! Te escribimos a la brevedad.';
     } catch {
-      status.textContent = 'No pudimos enviar el mensaje. Escríbenos a hello@2m.lat';
+      status.textContent = 'No pudimos enviar el mensaje. Escríbenos a iso@colabstudio.cl';
     } finally {
       btn.classList.remove('is-sending');
     }

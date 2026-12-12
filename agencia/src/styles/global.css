@@ -131,7 +131,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .btn.dark:hover { color: var(--cream); }
 .btn.is-sending { opacity: 0.6; pointer-events: none; }
 
-/* Píldora de correo (hello@2m.lat) */
+/* Píldora de correo (iso@colabstudio.cl) */
 .mail {
   --c: var(--pink);
   display: inline-flex;

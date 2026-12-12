@@ -7,13 +7,12 @@ const path = Astro.url.pathname.replace(b, '') || '/';
 const nav = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/proyectos', label: 'Proyectos' },
-  { href: '/nosotros#equipo', label: 'Talento' },
   { href: '/nosotros', label: 'Nosotros' },
   { href: '/think-grow', label: 'Think & Grow' },
   { href: '/contacto', label: 'Contacto' },
 ];
 const cats = ['marketing', 'negocios', 'branding', 'tecnología'];
-const social = ['Linkedin', 'Instagram', 'Facebook', 'Bēhance'];
+const social = [['iso@colabstudio.cl', 'mailto:iso@colabstudio.cl'], ['Bēhance', 'https://www.behance.net/isoovalencia']];
 ---
 
 <header class:list={['hdr', `hdr-${variant}`]} data-header>
@@ -74,11 +73,12 @@ const social = ['Linkedin', 'Instagram', 'Facebook', 'Bēhance'];
     </ul>
   </nav>
   <div class="menu-mark" aria-hidden="true">
-    <a href="mailto:hello@2m.lat" class="mail menu-mail" tabindex="-1"><Icon name="plane" /> hello@2m.lat</a>
+    <a href="mailto:iso@colabstudio.cl" class="mail menu-mail" tabindex="-1"><Icon name="plane" /> iso@colabstudio.cl</a>
     <p class="display">Mas.mas</p>
   </div>
+  <a class="menu-credit small" href="https://www.behance.net/isoovalencia" target="_blank" rel="noopener">Diseño: Iso Valencia ↗</a>
   <ul class="menu-social">
-    {social.map((s) => <li data-menu-item><a href="#" rel="noopener">{s}</a></li>)}
+    {social.map(([l, h]) => <li data-menu-item><a href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noopener">{l}</a></li>)}
   </ul>
 </div>
 
@@ -198,6 +198,8 @@ const social = ['Linkedin', 'Instagram', 'Facebook', 'Bēhance'];
   .menu-mail { position: absolute; left: 20.1vw; top: -1.2em; z-index: 1; pointer-events: auto; }
   .menu-social { position: absolute; left: 50%; bottom: clamp(30px, 6.8vh, 72px); transform: translateX(-50%); display: flex; gap: clamp(30px, 10.5vw, 200px); font-size: var(--fs-body); }
   .menu-social a { transition: color 0.3s; }
+  .menu-credit { position: absolute; right: clamp(20px, 6.5vw, 124px); bottom: clamp(30px, 6.8vh, 72px); opacity: 0.7; transition: opacity 0.3s; }
+  .menu-credit:hover { opacity: 1; }
   .menu-social a:hover { color: var(--cream); }
 
   @media (max-width: 900px) {

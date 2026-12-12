@@ -6,12 +6,12 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 ---
 
-<Base title="Contacto" description="Conversemos: escríbenos a hello@2m.lat o déjanos tu mensaje." theme="light" cta={false}>
+<Base title="Contacto" description="Conversemos: escríbeme a iso@colabstudio.cl." theme="light" cta={false}>
   <section class="c-hero">
     <h1 class="c-title" data-rise>Conversemos</h1>
   </section>
   <section class="c-wrap wrap-narrow">
-    <p class="c-mail lead">Escríbenos a <a href="mailto:hello@2m.lat" class="mail"><Icon name="plane" /> hello@2m.lat</a></p>
+    <p class="c-mail lead">Escríbenos a <a href="mailto:iso@colabstudio.cl" class="mail"><Icon name="plane" /> iso@colabstudio.cl</a></p>
     <p class="h2 c-lede" data-split>El rendimiento de tu negocio no proviene de un pensamiento superficial o de corto plazo. Una marca establecida con ambición necesita un socio que vaya más allá.</p>
 
     <form class="c-form" data-form data-key={formKey} novalidate>
@@ -43,7 +43,7 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     </form>
 
     <div class="vcard" data-reveal>
-      <div class="qr"><img src={`${b}/img/vcard-qr.webp`} alt="Código QR con la VCard de Más Más" width="89" height="89" /></div>
+      <div class="qr"><img src={`${b}/svg/vcard-iso.svg`} alt="Código QR con la VCard de Iso Valencia" width="89" height="89" /></div>
       <p class="h3 pink">¡O más simple! escanea nuestra VCard</p>
       <p class="body pink"><strong>¿Te gusta y quieres una VCard? 😏</strong><br />Agendemos y te regalamos una 🫶🏽</p>
     </div>
@@ -75,6 +75,6 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   .vcard { display: grid; justify-items: center; gap: 20px; text-align: center; }
   .qr { width: 103px; aspect-ratio: 1; padding: 7px; background: var(--pink); border: 1px solid var(--ink); border-radius: 10px; transition: transform 0.5s var(--ease); }
   .qr:hover { transform: rotate(-4deg) scale(1.08); }
-  .qr img { width: 100%; height: auto; }
+  .qr img { width: 100%; height: auto; background: #fff; padding: 5px; border-radius: 4px; }
   @media (max-width: 800px) { .c-row { grid-template-columns: 1fr; } .c-mail { justify-self: start; } }
 </style>

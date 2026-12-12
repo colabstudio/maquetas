@@ -41,8 +41,6 @@ RASTER = {
   '8ecd4ab0': ('post-4', 1200), '096def4b': ('post-5', 1200), '39e4cf98': ('post-6', 1200), 'c8410813': ('post-7', 1200),
   '3e38d804': ('post-8', 1200), '1f3921c9': ('post-9', 1200), '3bf0e4a2': ('post-10', 1200), 'ca996e66': ('post-11', 1200),
   '8bc65b4f': ('post-12', 1200), '8f41770a': ('avatar-bernardo', 128),
-  # Contacto
-  '9bfb1206': ('vcard-qr', 300),
 }
 # Recortes que aplica el Figma sobre la imagen original (x0, y0, x1, y1 en px de la fuente)
 CROPS = {'a3355ba7': (2192, 720, 3858, 1573), '54285759': (374, 156, 3000, 1513)}
