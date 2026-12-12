@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import Icon from '../components/Icon.astro';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<Base title="Contacto" description="Conversemos: escríbenos a hello@2m.lat o déjanos tu mensaje." theme="light" cta={false}>
+  <section class="c-hero">
+    <h1 class="c-title" data-rise>Conversemos</h1>
+  </section>
+  <section class="c-wrap wrap-narrow">
+    <p class="c-mail lead">Escríbenos a <a href="mailto:hello@2m.lat" class="mail"><Icon name="plane" /> hello@2m.lat</a></p>
+    <p class="h2 c-lede" data-split>El rendimiento de tu negocio no proviene de un pensamiento superficial o de corto plazo. Una marca establecida con ambición necesita un socio que vaya más allá.</p>
+
+    <form class="c-form" data-form data-key={formKey} novalidate>
+      <div class="c-row">
+        <label class="field">
+          <span class="sr-only">Nombre</span>
+          <input name="name" type="text" placeholder="¿Cuál es tu nombre?" autocomplete="name" required />
+          <small class="err">Cuéntanos tu nombre</small>
+        </label>
+        <label class="field">
+          <span class="sr-only">Correo</span>
+          <input name="email" type="email" placeholder="¿Cuál es tu mail?" autocomplete="email" required />
+          <small class="err">Revisa el formato del correo</small>
+        </label>
+        <label class="field">
+          <span class="sr-only">Empresa</span>
+          <input name="company" type="text" placeholder="¿Cuál es tu empresa?" autocomplete="organization" />
+        </label>
+      </div>
+      <label class="field">
+        <span class="sr-only">Mensaje</span>
+        <textarea name="message" rows="1" placeholder="Escribe tú mensaje acá" required></textarea>
+        <small class="err">Escríbenos al menos un par de líneas</small>
+      </label>
+      <div class="c-send">
+        <Btn tone="dark" type="submit">Enviar</Btn>
+        <p class="small" role="status" aria-live="polite" data-status></p>
+      </div>
+    </form>
+
+    <div class="vcard" data-reveal>
+      <div class="qr"><img src={`${b}/img/vcard-qr.webp`} alt="Código QR con la VCard de Más Más" width="89" height="89" /></div>
+      <p class="h3 pink">¡O más simple! escanea nuestra VCard</p>
+      <p class="body pink"><strong>¿Te gusta y quieres una VCard? 😏</strong><br />Agendemos y te regalamos una 🫶🏽</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .c-hero { padding-top: clamp(150px, 15vw, 290px); overflow: hidden; }
+  .c-title {
+    font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: clamp(2.6rem, 11.2vw, 215px); line-height: 1; text-align: center; white-space: nowrap;
+    background: linear-gradient(100deg, var(--pink-2) 1%, var(--lilac) 99%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .c-wrap { display: grid; gap: clamp(60px, 6.3vw, 120px); padding: clamp(50px, 5.3vw, 100px) 0 clamp(100px, 8vw, 150px); }
+  .c-mail { justify-self: end; display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+  .c-lede { text-align: center; max-width: 1135px; margin: 0 auto; }
+  .c-form { display: grid; gap: clamp(30px, 2.6vw, 50px); }
+  .c-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .field { position: relative; display: block; border-bottom: 1px solid var(--ink); transition: border-color 0.3s; }
+  .field input, .field textarea { width: 100%; background: none; border: 0; outline: 0; padding: 20px 12px; font-family: var(--f-body); font-size: var(--fs-body); color: var(--ink); resize: none; }
+  .field textarea { min-height: 82px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink); }
+  .field::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--pink); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+  .field:focus-within::after { transform: scaleX(1); }
+  .err { position: absolute; left: 12px; top: 100%; margin-top: 6px; color: #d9435b; font-size: 13px; opacity: 0; transition: opacity 0.3s; }
+  .field.invalid { border-color: #d9435b; }
+  .field.invalid .err { opacity: 1; }
+  .c-send { display: grid; justify-items: center; gap: 14px; margin-top: clamp(30px, 4vw, 70px); }
+  .c-send :global(.btn) { min-width: 270px; justify-content: center; }
+  .vcard { display: grid; justify-items: center; gap: 20px; text-align: center; }
+  .qr { width: 103px; aspect-ratio: 1; padding: 7px; background: var(--pink); border: 1px solid var(--ink); border-radius: 10px; transition: transform 0.5s var(--ease); }
+  .qr:hover { transform: rotate(-4deg) scale(1.08); }
+  .qr img { width: 100%; height: auto; }
+  @media (max-width: 800px) { .c-row { grid-template-columns: 1fr; } .c-mail { justify-self: start; } }
+</style>

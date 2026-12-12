@@ -1,0 +1,85 @@
+---
+interface Props { tone?: 'light' | 'dark'; }
+const { tone = 'light' } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const work = [
+  ['Gorila Amarillo', '/proyectos'],
+  ['ACF Technologies', '/proyectos'],
+  ['Faunimals', '/proyectos/faunimals'],
+  ['Sintoniza', '/proyectos/sintoniza'],
+];
+const services = ['Digital', 'Branding', 'Automation & IA', 'Growth'];
+---
+
+<footer class:list={['ftr', `ftr-${tone}`]}>
+  <div class="ftr-top wrap">
+    <div class="ftr-brand" data-reveal>
+      <img src={`${b}/svg/plus-footer.svg`} alt="" width="184" height="86" class="ftr-plus" />
+      <p class="ftr-claim">LET’S <strong>GROW</strong><br />TOGETHER</p>
+    </div>
+    <div class="ftr-cols">
+      <div data-reveal>
+        <p class="ftr-h">Trabajamos</p>
+        <ul>
+          {work.map(([l, h]) => <li><a href={`${b}${h}`}>{l}</a></li>)}
+          <li><a href={`${b}/proyectos`} class="ftr-all">Ver Todo</a></li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <p class="ftr-h">Somos ++</p>
+        <ul>
+          <li><a href={`${b}/nosotros`}>Nosotros</a></li>
+          <li>
+            <a href={`${b}/servicios`}>Servicios</a>
+            <ul class="ftr-sub">{services.map((s) => <li><a href={`${b}/servicios`}>{s}</a></li>)}</ul>
+          </li>
+          <li><a href={`${b}/nosotros`}>Procesos</a></li>
+          <li><a href={`${b}/contacto`}>Contacto</a></li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <p class="ftr-h">Pensamiento digital</p>
+        <ul>
+          <li><a href={`${b}/think-grow`}>Think &amp; Grow</a></li>
+          <li><a href={`${b}/think-grow#growth`}>The Growth Formula</a></li>
+          <li><a href={`${b}/think-grow`}>Zen Hypergrowth</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ftr-bottom wrap">
+    <p class="small">© Más Más 2024. &nbsp; All rights reserved. <a href="#" class="u">Privacy Policy</a> <a href="#" class="u">Disclaimer</a></p>
+    <ul class="ftr-social">
+      {['Linkedin', 'Instagram', 'Facebook', 'Bēhance'].map((s) => <li><a href="#" class="u">{s}</a></li>)}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .ftr { position: relative; z-index: 2; padding: clamp(80px, 7.9vw, 150px) 0 clamp(50px, 5vw, 96px); }
+  .ftr-light { background: var(--cream); color: var(--ink); }
+  .ftr-dark { background: var(--ink); color: var(--cream); }
+  .ftr-top { display: flex; justify-content: space-between; gap: 60px; flex-wrap: wrap; }
+  .ftr-plus { width: clamp(110px, 9.7vw, 184px); height: auto; margin-bottom: clamp(24px, 2.4vw, 46px); transition: transform 0.6s var(--ease); }
+  .ftr-brand:hover .ftr-plus { transform: rotate(-6deg) scale(1.05); }
+  .ftr-claim { font-family: var(--f-display); font-stretch: 125%; font-size: clamp(2rem, 3.16vw, 60px); line-height: 1.05; }
+  .ftr-claim strong { font-weight: 800; }
+  .ftr-cols { display: flex; gap: clamp(40px, 7.4vw, 141px); font-size: var(--fs-body); }
+  .ftr-cols > div { min-width: 150px; }
+  .ftr-h { font-family: var(--f-display); font-stretch: 125%; font-weight: 700; margin-bottom: 1.8em; max-width: 9em; }
+  .ftr-cols ul { display: grid; gap: 0.6em; }
+  .ftr-cols a { position: relative; transition: color 0.3s; }
+  .ftr-cols a:hover { color: var(--pink); }
+  .ftr-sub { margin: 0.4em 0 0 1.1em; gap: 0.15em !important; list-style: disc; padding-left: 0.6em; }
+  .ftr-all, .u { color: var(--pink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .ftr-bottom { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; margin-top: clamp(80px, 8.1vw, 154px); font-family: var(--f-display); font-stretch: 125%; }
+  .ftr-bottom .u { margin-left: 1em; }
+  .ftr-social { display: flex; gap: clamp(28px, 5.3vw, 100px); font-size: clamp(0.95rem, 0.95vw, 18px); }
+  .ftr-social a { transition: opacity 0.3s; }
+  .ftr-social a:hover { opacity: 0.6; }
+  @media (max-width: 900px) {
+    .ftr-cols { flex-wrap: wrap; gap: 40px 50px; }
+    .ftr-bottom { flex-direction: column-reverse; align-items: flex-start; }
+    .ftr-social { flex-wrap: wrap; gap: 18px 30px; }
+  }
+</style>

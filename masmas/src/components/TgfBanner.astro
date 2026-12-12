@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="tgf" id="growth" aria-labelledby="tgf-title">
+  <img class="tgf-bg" src={`${b}/img/tgf-bg.webp`} alt="" loading="lazy" data-parallax="0.08" />
+  <form class="tgf-box wrap" data-subscribe novalidate data-reveal>
+    <img class="tgf-logo" src={`${b}/img/tgf-logo.webp`} alt="The Growth Formula" width="367" height="367" loading="lazy" data-spin />
+    <div class="tgf-content">
+      <h2 id="tgf-title" class="h2 yellow">Crece y rentabiliza tu negocio en Internet.</h2>
+      <p class="body">Únete a los más de 2000 suscriptores. Tendrás consejos prácticos para mover, hacer crecer y rentabilizar tu negocio a través del marketing, diseño, tecnología y datos.</p>
+      <label class="tgf-field">
+        <span class="sr-only">Tu correo</span>
+        <input type="email" name="email" placeholder="Escribe tu mail acá" required />
+      </label>
+      <button class="btn" type="submit"><Icon name="arrow" class="arrow" /><span>Suscríbete a <em class="yellow">#thegrowthformula</em></span></button>
+      <p class="small" role="status" aria-live="polite" data-status></p>
+    </div>
+  </form>
+</section>
+<style>
+  .tgf { position: relative; overflow: hidden; padding: clamp(50px, 4.2vw, 80px) 0; }
+  .tgf-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tgf-box {
+    position: relative; display: flex; align-items: center; gap: clamp(30px, 3.7vw, 70px);
+    padding: clamp(30px, 3.2vw, 60px) clamp(24px, 3.7vw, 70px);
+    border: 1px solid var(--cream); border-radius: 20px;
+    backdrop-filter: blur(2px);
+  }
+  .tgf-logo { width: clamp(160px, 19.3vw, 367px); height: auto; flex: none; }
+  .tgf-content { display: grid; gap: clamp(20px, 2.6vw, 50px); justify-items: start; max-width: 845px; }
+  .tgf-field { width: 100%; border-bottom: 1px solid var(--cream); }
+  .tgf-field input { width: 100%; background: none; border: 0; outline: 0; padding: 20px 26px; color: var(--cream); font-family: var(--f-body); font-size: var(--fs-body); }
+  .tgf-field input::placeholder { color: var(--cream); }
+  .tgf em { font-style: normal; }
+  .tgf .btn:hover em { color: var(--ink); }
+  [data-status]:empty { display: none; }
+  @media (max-width: 800px) { .tgf-box { flex-direction: column; align-items: flex-start; } }
+</style>

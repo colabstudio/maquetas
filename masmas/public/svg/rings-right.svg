@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="489" height="182.98" viewBox="0 0 489 182.98" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2141">
+<mask id="stroke0_0_1279" fill="white">
+<path d="M489 137.515C489 162.625 379.534 182.98 244.5 182.98C109.466 182.98 0 162.625 0 137.515C0 112.406 109.466 92.051 244.5 92.051C379.534 92.051 489 112.406 489 137.515Z"/>
+</mask>
+<ellipse id="Ellipse 4" cx="244.5" cy="137.515" rx="244.5" ry="45.4644" stroke-width="6" stroke="#F29EAC" mask="url(#stroke0_0_1279)"/>
+<mask id="stroke1_0_1279" fill="white">
+<path d="M489 91.4907C489 116.6 379.534 136.955 244.5 136.955C109.466 136.955 0 116.6 0 91.4907C0 66.3814 109.466 46.0263 244.5 46.0263C379.534 46.0263 489 66.3814 489 91.4907Z"/>
+</mask>
+<ellipse id="Ellipse 5" cx="244.5" cy="91.4907" rx="244.5" ry="45.4644" stroke-width="6" stroke="#FFFDF5" mask="url(#stroke1_0_1279)"/>
+<mask id="stroke2_0_1279" fill="white">
+<path d="M489 45.4644C489 70.5736 379.534 90.9287 244.5 90.9287C109.466 90.9287 0 70.5736 0 45.4644C0 20.3551 109.466 0 244.5 0C379.534 0 489 20.3551 489 45.4644Z"/>
+</mask>
+<ellipse id="Ellipse 6" cx="244.5" cy="45.4644" rx="244.5" ry="45.4644" stroke-width="6" stroke="#F29EAC" mask="url(#stroke2_0_1279)"/>
+</g>
+</svg>

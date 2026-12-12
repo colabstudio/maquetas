@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import GrowthCard from '../../components/GrowthCard.astro';
+import Icon from '../../components/Icon.astro';
+import { posts, iaBody, iaIntro, iaOutro } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isIa = p.slug === 'inteligencias-artificiales-emprendedor';
+const intro = isIa ? iaIntro : p.excerpt;
+const sections = isIa ? iaBody : [];
+const outro = isIa ? iaOutro : [iaOutro[1]];
+const related = posts.filter((o) => o.slug !== p.slug && o.cat === p.cat).slice(0, 2);
+const relatedFill = related.length < 2 ? posts.filter((o) => o.slug !== p.slug && !related.includes(o)).slice(0, 2 - related.length) : [];
+const recent = posts.filter((o) => o.slug !== p.slug).slice(2, 7);
+const share = ['LinkedIn', 'Facebook', 'X', 'WhatsApp', 'Telegram'];
+---
+
+<Base title={p.title} description={p.excerpt} theme="light" header="blog">
+  <article class="pst">
+    <header class="pst-hero grad-card">
+      <div class="pst-hero-txt">
+        <div class="pst-meta">
+          <span class="tag sm">{p.label}</span>
+          <span><Icon name="calendar" /> {p.date}</span>
+          <span><Icon name="clock" /> {p.read} de lectura</span>
+        </div>
+        {p.kicker && <p class="lead">{p.kicker}</p>}
+        <h1 class="h2" data-split>{p.title}</h1>
+        <p class="small pst-ex">{p.excerpt}</p>
+        <div class="pst-author">
+          <img src={`${b}/img/avatar-bernardo.webp`} alt="" width="50" height="50" />
+          <p><span class="lead">Bernardo Gutierrez</span><span class="small">Ceo/fundador de (++)</span></p>
+        </div>
+      </div>
+      <div class="pst-hero-img"><img src={`${b}/img/${p.img}.webp`} alt="" data-parallax="0.05" /></div>
+    </header>
+
+    <div class="pst-layout">
+      <aside class="pst-share" aria-label="Compartir">
+        <div class="share-stack">
+          <img src={`${b}/svg/share.svg`} alt="" width="30" height="319" />
+          {share.map((s) => <a href="#" aria-label={`Compartir en ${s}`}></a>)}
+          <button type="button" aria-label="Copiar enlace" data-copy></button>
+        </div>
+        <span class="copied small">¡Copiado!</span>
+      </aside>
+
+      <div class="pst-main">
+        <button type="button" class="save" aria-pressed="false" data-save><Icon name="bookmark" /><span>Guardar para después</span></button>
+        <p class="h3 pst-intro" data-reveal>{intro}</p>
+
+        <section class="pst-related" aria-labelledby="rel-t">
+          <h2 id="rel-t"><span class="link-grad">Post Relacionados</span></h2>
+          {[...related, ...relatedFill].map((r) => <PostCard p={r} variant="related" />)}
+        </section>
+
+        <div class="pst-body">
+          {sections.map(([h, ...ps]) => (
+            <section data-reveal>
+              <h2 class="h3">{h}</h2>
+              {ps.map((t) => <p class="body">{t}</p>)}
+            </section>
+          ))}
+          <section data-reveal>{outro.map((t) => <p class="body">{t}</p>)}</section>
+        </div>
+      </div>
+
+      <aside class="pst-side">
+        <div class="side-recent">
+          <p class="tab">Recientes</p>
+          {recent.map((r) => <PostCard p={r} variant="row" />)}
+        </div>
+        <GrowthCard size="sm" class="side-growth" />
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .pst-hero { display: grid; grid-template-columns: 1fr 47%; margin: clamp(16px, 2.1vw, 40px) clamp(12px, 2.1vw, 40px) 0; min-height: clamp(420px, 48vw, 919px); }
+  .pst-hero-txt { display: grid; align-content: center; gap: clamp(18px, 1.6vw, 30px); padding: clamp(30px, 6.8vw, 130px) clamp(24px, 1.6vw, 30px) clamp(30px, 3vw, 60px) clamp(24px, 6.8vw, 130px); }
+  .pst-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; font-size: clamp(0.8rem, 0.85vw, 16px); }
+  .pst-meta span { display: inline-flex; align-items: center; gap: 8px; }
+  .pst-meta :global(svg) { width: 1.25em; }
+  .pst-ex { max-width: 762px; }
+  .pst-author { display: flex; align-items: center; gap: 15px; }
+  .pst-author img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--ink); }
+  .pst-author p { display: grid; }
+  .pst-hero-img { overflow: hidden; border-radius: 0 var(--radius) var(--radius) 0; }
+  .pst-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .pst-layout { display: grid; grid-template-columns: clamp(30px, 5vw, 191px) minmax(0, 893px) clamp(260px, 22vw, 422px); justify-content: space-between; gap: clamp(20px, 4.2vw, 80px); padding: clamp(50px, 4.4vw, 84px) clamp(16px, 5.9vw, 112px) clamp(60px, 6vw, 120px); }
+  .pst-share { position: sticky; top: 120px; align-self: start; display: grid; gap: 10px; justify-items: start; }
+  .share-stack { position: relative; width: 30px; }
+  .share-stack img { width: 30px; height: auto; }
+  .share-stack a, .share-stack button { position: absolute; left: -6px; width: 42px; height: calc(100% / 6); border-radius: 8px; transition: background 0.3s; }
+  .share-stack > :nth-child(2) { top: 0; } .share-stack > :nth-child(3) { top: calc(100% / 6); } .share-stack > :nth-child(4) { top: calc(200% / 6); }
+  .share-stack > :nth-child(5) { top: calc(300% / 6); } .share-stack > :nth-child(6) { top: calc(400% / 6); } .share-stack > :nth-child(7) { top: calc(500% / 6); }
+  .share-stack a:hover, .share-stack button:hover { background: rgba(255, 153, 171, 0.18); }
+  .copied { color: var(--pink-2); opacity: 0; transition: opacity 0.3s; }
+  .pst-share:has(.is-copied) .copied { opacity: 1; }
+
+  .pst-main { display: grid; gap: clamp(50px, 5.3vw, 100px); align-content: start; }
+  .save { justify-self: start; display: inline-flex; align-items: center; gap: 20px; padding: 10px 40px; border: 2px solid var(--pink-2); border-radius: 60px; color: var(--pink-2); font-size: var(--fs-sm); transition: background 0.3s, color 0.3s; }
+  .save :global(svg) { width: 18px; }
+  .save:hover, .save.is-saved { background: var(--pink-2); color: var(--ink); }
+  .pst-intro { margin-top: clamp(-50px, -2.6vw, -20px); }
+  .pst-related { display: grid; gap: clamp(30px, 3.2vw, 60px); }
+  .pst-body { display: grid; gap: clamp(50px, 4.2vw, 80px); }
+  .pst-body section { display: grid; gap: clamp(20px, 2.6vw, 50px); }
+  .pst-body section > p + p { margin-top: calc(-1 * clamp(4px, 1.3vw, 25px)); }
+
+  .pst-side { display: grid; gap: clamp(60px, 5.3vw, 100px); align-content: start; max-width: 422px; }
+  .side-recent { display: grid; gap: clamp(24px, 2.6vw, 50px); }
+  .tab { display: inline-block; justify-self: start; padding: 10px 20px; background: var(--pink-2); color: var(--ink); border-radius: 0 0 20px 20px; font-family: var(--f-display); font-stretch: 125%; font-size: var(--fs-sm); position: relative; }
+  .tab::after { content: ''; position: absolute; left: 100%; top: 0; width: 255px; max-width: 18vw; height: 1px; background: var(--pink-2); }
+
+  @media (max-width: 1100px) {
+    .pst-layout { grid-template-columns: 40px 1fr; }
+    .pst-side { grid-column: 2; max-width: none; }
+  }
+  @media (max-width: 800px) {
+    .pst-hero { grid-template-columns: 1fr; }
+    .pst-hero-img { order: -1; border-radius: var(--radius) var(--radius) 0 0; aspect-ratio: 16 / 10; }
+    .pst-layout { grid-template-columns: 1fr; }
+    .pst-share { display: none; }
+    .pst-side { grid-column: auto; }
+  }
+</style>

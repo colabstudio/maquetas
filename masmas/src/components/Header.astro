@@ -1,0 +1,216 @@
+---
+import Icon from './Icon.astro';
+interface Props { variant?: 'main' | 'blog'; }
+const { variant = 'main' } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(b, '') || '/';
+const nav = [
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/nosotros#equipo', label: 'Talento' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/think-grow', label: 'Think & Grow' },
+  { href: '/contacto', label: 'Contacto' },
+];
+const cats = ['marketing', 'negocios', 'branding', 'tecnología'];
+const social = ['Linkedin', 'Instagram', 'Facebook', 'Bēhance'];
+---
+
+<header class:list={['hdr', `hdr-${variant}`]} data-header>
+  {variant === 'main' ? (
+    <>
+      <a href={`${b}/`} class="logo" aria-label="Más Más, ir al inicio" data-logo>
+        <img class="logo-ring" src={`${b}/svg/logo-ring.svg`} alt="" width="302" height="305" data-logo-ring />
+        <img class="logo-plus" src={`${b}/svg/logo-plus.svg`} alt="" width="153" height="71" />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-burger>
+        <Icon name="arrow" class="menu-arrow" />
+        <span>menú</span>
+      </button>
+    </>
+  ) : (
+    <div class="tg-bar">
+      <div class="tg-left">
+        <button class="tg-burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-burger>
+          <Icon name="burger" />
+        </button>
+        <a href={`${b}/think-grow`} class="tg-logo" aria-label="Think & Grow, inicio del blog">
+          <img src={`${b}/svg/thinkgrow.svg`} alt="" width="349" height="41" />
+        </a>
+      </div>
+      <nav class="tg-nav" aria-label="Categorías">
+        {cats.map((c) => <a href={`${b}/think-grow?cat=${encodeURIComponent(c)}`} data-cat-link={c}>{c}</a>)}
+      </nav>
+      <form class="tg-search" role="search" action={`${b}/think-grow`} data-search-form>
+        <Icon name="search" />
+        <label class="sr-only" for="q">Buscar</label>
+        <input id="q" name="q" type="search" placeholder="search" autocomplete="off" data-search />
+      </form>
+    </div>
+  )}
+</header>
+
+<div class="menu" id="menu" aria-hidden="true" data-menu>
+  <div class="menu-bg" aria-hidden="true">
+    <img src={`${b}/img/hero-bg.webp`} alt="" />
+  </div>
+  <a href={`${b}/`} class="logo menu-logo" aria-label="Más Más, ir al inicio">
+    <img class="logo-ring" src={`${b}/svg/logo-ring.svg`} alt="" width="302" height="305" data-logo-ring />
+    <img class="logo-plus" src={`${b}/svg/logo-plus.svg`} alt="" width="153" height="71" />
+  </a>
+  <button class="menu-close" type="button" aria-label="Cerrar menú" data-menu-close>
+    <Icon name="close" />
+  </button>
+  <nav class="menu-nav" aria-label="Principal">
+    <ul>
+      {nav.map((n) => (
+        <li data-menu-item>
+          <a href={`${b}${n.href}`} aria-current={path.startsWith(n.href.split('#')[0]) ? 'page' : undefined}>
+            <Icon name="arrow" class="menu-item-arrow" />
+            <span>{n.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="menu-mark" aria-hidden="true">
+    <a href="mailto:hello@2m.lat" class="mail menu-mail" tabindex="-1"><Icon name="plane" /> hello@2m.lat</a>
+    <p class="display">Mas.mas</p>
+  </div>
+  <ul class="menu-social">
+    {social.map((s) => <li data-menu-item><a href="#" rel="noopener">{s}</a></li>)}
+  </ul>
+</div>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 50; pointer-events: none; }
+  .hdr > *, .hdr-blog .tg-bar { pointer-events: auto; }
+
+  /* Logo: anillo que gira con el scroll + "++" */
+  .logo {
+    position: absolute;
+    top: calc(var(--logo) * -0.2);
+    left: calc(var(--logo) * 0.08);
+    --logo: clamp(118px, 15.9vw, 302px);
+    width: var(--logo);
+    aspect-ratio: 302 / 305;
+    display: grid;
+    place-items: center;
+    transition: transform 0.6s var(--ease), opacity 0.4s;
+  }
+  .logo-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .logo-plus { position: relative; width: 50.6%; height: auto; margin-top: 2%; transition: transform 0.5s var(--ease); }
+  .logo:hover .logo-plus { transform: scale(1.08) rotate(-4deg); }
+  .hdr.is-scrolled .logo { transform: scale(0.62); transform-origin: 30% 30%; }
+  .hdr.is-hidden .logo, .hdr.is-hidden .menu-btn { transform: translateY(-160%); }
+
+  .menu-btn {
+    position: absolute;
+    top: clamp(26px, 3.3vw, 62px);
+    right: clamp(20px, 6.5vw, 124px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--pink);
+    font-family: var(--f-display);
+    font-stretch: 125%;
+    font-size: clamp(1.2rem, 1.58vw, 30px);
+    line-height: 1;
+    transition: transform 0.6s var(--ease);
+  }
+  :global(.menu-arrow) { width: clamp(36px, 3.2vw, 60px); height: auto; transform: translateX(-12px); opacity: 0; transition: transform 0.5s var(--ease), opacity 0.4s; }
+  .menu-btn:hover :global(.menu-arrow) { transform: none; opacity: 1; }
+  .menu-btn span { position: relative; }
+  .menu-btn span::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+    background: currentColor; transform: scaleX(0); transform-origin: right;
+    transition: transform 0.5s var(--ease);
+  }
+  .menu-btn:hover span::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Barra Think & Grow */
+  .tg-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: clamp(16px, 2.6vw, 50px) clamp(20px, 3.7vw, 70px);
+    background: var(--ink);
+    color: var(--pink-2);
+    transition: transform 0.6s var(--ease);
+  }
+  .hdr.is-hidden .tg-bar { transform: translateY(-100%); }
+  .tg-left { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 50px); }
+  .tg-burger { width: 40px; color: var(--pink-2); display: block; }
+  .tg-burger :global(svg) { width: 100%; height: auto; display: block; }
+  .tg-logo img { width: clamp(170px, 18.4vw, 349px); height: auto; }
+  .tg-nav { display: flex; gap: clamp(24px, 2.6vw, 50px); font-family: var(--f-display); font-stretch: 125%; font-size: var(--fs-body); }
+  .tg-nav a { position: relative; }
+  .tg-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform 0.4s var(--ease); }
+  .tg-nav a:hover::after, .tg-nav a.is-active::after { transform: scaleX(1); }
+  .tg-search {
+    display: flex; align-items: center; gap: 20px;
+    width: clamp(200px, 19vw, 362px);
+    padding: 10px 30px;
+    border: 1px solid var(--pink-2);
+    border-radius: 40px;
+  }
+  .tg-search :global(svg) { width: 25px; flex: none; }
+  .tg-search input { background: none; border: 0; outline: 0; color: var(--pink-2); font-family: var(--f-display); font-stretch: 125%; font-size: var(--fs-body); width: 100%; }
+  .tg-search input::placeholder { color: var(--pink-2); }
+  .tg-search:focus-within { box-shadow: 0 0 0 3px rgba(255, 153, 171, 0.25); }
+
+  /* Menú a pantalla completa */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: var(--ink);
+    color: var(--pink);
+    clip-path: circle(0% at calc(100% - 90px) 80px);
+    visibility: hidden;
+    transition: clip-path 0.9s var(--ease), visibility 0s 0.9s;
+    overflow: hidden;
+  }
+  :global(html.menu-open) .menu { clip-path: circle(150% at calc(100% - 90px) 80px); visibility: visible; transition: clip-path 0.9s var(--ease); }
+  .menu-bg { position: absolute; inset: 0; }
+  .menu-bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); opacity: 0.12; transform: scale(1.08); transition: transform 1.6s var(--ease); }
+  :global(html.menu-open) .menu-bg img { transform: none; }
+  .menu-logo { pointer-events: auto; }
+  .menu-close { position: absolute; top: clamp(26px, 3.3vw, 62px); right: clamp(20px, 6.5vw, 124px); width: clamp(28px, 2vw, 37px); color: var(--pink); transition: transform 0.5s var(--ease); }
+  .menu-close:hover { transform: rotate(90deg); }
+  .menu-close :global(svg) { width: 100%; height: auto; display: block; }
+  .menu-nav { position: absolute; left: 58.4%; top: clamp(90px, 9.4vh, 100px); }
+  .menu-nav ul { display: grid; gap: clamp(14px, 3.2vh, 40px); }
+  .menu-nav a {
+    display: flex; align-items: center; gap: 0;
+    font-family: var(--f-display); font-stretch: 125%;
+    font-size: clamp(1.6rem, min(2.1vw, 4.6vh), 40px);
+    line-height: 1.1;
+    transition: gap 0.5s var(--ease), color 0.3s;
+  }
+  :global(.menu-item-arrow) { width: 0; height: auto; overflow: visible; opacity: 0; transition: width 0.5s var(--ease), opacity 0.4s; }
+  .menu-nav a:hover, .menu-nav a[aria-current='page'] { gap: 20px; color: var(--cream); }
+  .menu-nav a:hover :global(.menu-item-arrow), .menu-nav a[aria-current='page'] :global(.menu-item-arrow) { width: clamp(44px, 4.2vw, 80px); opacity: 1; }
+  .menu-mark { position: absolute; left: 3.2vw; right: 3vw; bottom: clamp(70px, 14vh, 150px); }
+  .menu-mark .display { font-size: clamp(4rem, 18.4vw, 350px); line-height: 0.8; color: var(--pink); white-space: nowrap; }
+  .menu-mail { position: absolute; left: 20.1vw; top: -1.2em; z-index: 1; pointer-events: auto; }
+  .menu-social { position: absolute; left: 50%; bottom: clamp(30px, 6.8vh, 72px); transform: translateX(-50%); display: flex; gap: clamp(30px, 10.5vw, 200px); font-size: var(--fs-body); }
+  .menu-social a { transition: color 0.3s; }
+  .menu-social a:hover { color: var(--cream); }
+
+  @media (max-width: 900px) {
+    .tg-nav { display: none; }
+    .tg-search { width: auto; padding: 8px 16px; }
+    .tg-search input { width: 90px; }
+    .menu-nav { left: 24px; right: 24px; top: 22vh; }
+    .menu-mark { bottom: 120px; left: 16px; }
+    .menu-mail { left: 4px; top: -2.6em; }
+    .menu-social { width: calc(100% - 48px); justify-content: space-between; gap: 0; font-size: 0.95rem; }
+  }
+  @media (max-width: 560px) {
+    .tg-logo img { width: 140px; }
+    .tg-search { display: none; }
+  }
+</style>

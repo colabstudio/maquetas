@@ -1,0 +1,338 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import Icon from '../components/Icon.astro';
+import TgfBanner from '../components/TgfBanner.astro';
+import { projects, testimonials, quote } from '../data/site.js';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const logos = [
+  ['logo-acf', 'ACF Technologies', 308, 80], ['logo-faunimals', 'Faunimals', 189, 124], ['logo-firefly', 'Firefly Workshop', 215, 124],
+  ['logo-fracttal', 'Fracttal', 297, 84], ['logo-gasco', 'Gasco', 270, 124], ['logo-travel', 'Travel Security', 396, 124], ['logo-gorila', 'Gorila Amarillo', 293, 124],
+];
+const slides = [
+  { title: 'Faunimals', img: 'slide-faunimals', href: '/proyectos/faunimals' },
+  { title: 'Sintoniza', img: 'slide-sintoniza', href: '/proyectos/sintoniza' },
+  { title: 'Gasco', img: 'proj-gasco', href: '/proyectos/gasco' },
+  { title: 'Time', img: 'proj-time', href: '/proyectos/time' },
+];
+const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asana', 'Asana Ambassador', 219, 96], ['partner-shopify', 'Shopify Partner', 263, 110], ['partner-meta', 'Meta Business Partner', 215, 122]];
+---
+
+<Base title="Inicio" cta={false}>
+  <!-- Hero -->
+  <section class="hero" aria-label="Más Más">
+    <div class="hero-bg" aria-hidden="true">
+      <img src={`${b}/img/hero-bg.webp`} alt="" fetchpriority="high" data-parallax="0.1" />
+    </div>
+    <div class="hero-claims">
+      <p class="h3" data-split>Hacemos que la gente compre tus servicios.</p>
+      <p class="h3" data-split>Hacemos que a las personas le guste tu marca.</p>
+    </div>
+    <div class="hero-mark">
+      <a href="mailto:hello@2m.lat" class="mail hero-mail" data-reveal><Icon name="plane" /> hello@2m.lat</a>
+      <h1 class="display" data-chars>Mas.mas</h1>
+    </div>
+  </section>
+
+  <!-- Historia -->
+  <section class="intro">
+    <div class="wrap"><h2 class="h1 intro-title" data-split>Queremos que tu audiencia viva tu historia.</h2></div>
+    <div class="intro-grid">
+      <p class="intro-note body"><span>Vamos a crear tu éxito juntos.</span><Icon name="arrow" class="intro-arrow" /></p>
+      <div class="intro-copy">
+        <p class="h2" data-reveal>Llegamos hasta aquí siendo inquietos, partiendo de lo <span class="circled">básico.<img src={`${b}/svg/ellipse-yellow.svg`} alt="" data-draw /></span></p>
+        <p class="h2" data-reveal>Hoy, seguimos con fuerza nuestro compromiso de ayudar a marcas como la tuya a traspasar el estándar y moverse en una zona de crecimiento y aprendizaje.</p>
+        <p class="lead intro-small" data-reveal>El éxito de ventas de tu negocio es el resultado de construir una narrativa de marca convincente y transmitirla a través de esfuerzos de marketing minucioso y enfocado.</p>
+        <p class="h2 intro-last" data-reveal>Esto significa que todo en conjunto funciona a la perfección para aumentar la notoriedad, la reputación y las ventas.</p>
+        <div data-reveal><Btn href="/nosotros">conoce más sobre nosotros</Btn></div>
+      </div>
+    </div>
+    <div class="intro-art" aria-hidden="true" data-tilt>
+      <img class="ia-circle" src={`${b}/img/hero-circle.webp`} alt="" data-depth="10" loading="lazy" />
+      <img class="ia-sun" src={`${b}/svg/sunburst.svg`} alt="" data-spin="60" />
+      <img class="ia-rock" src={`${b}/img/hand-rock.webp`} alt="" data-depth="26" loading="lazy" />
+      <img class="ia-fist" src={`${b}/img/hand-fist.webp`} alt="" data-depth="38" loading="lazy" />
+      <img class="ia-point" src={`${b}/img/hand-point.webp`} alt="" data-depth="18" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- Clientes -->
+  <section class="band" aria-label="Clientes">
+    <div class="band-track" data-marquee="34">
+      <ul class="band-row">
+        {logos.map(([f, alt, w, h]) => <li><img src={`${b}/img/${f}.webp`} alt={alt} width={w} height={h} loading="lazy" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Casos -->
+  <section class="cases" data-carousel>
+    <h2 class="h2 cases-title wrap" data-reveal>
+      <Icon name="sparkle" class="spark" />
+      <span>Agradecidos de haber construido en conjunto</span>
+      <Icon name="sparkle" class="spark" />
+    </h2>
+    <div class="cases-viewport">
+      <div class="cases-track" data-track>
+        {slides.map((s, i) => (
+          <figure class:list={['case', i === 0 && 'is-active']} data-slide data-title={s.title} data-href={`${b}${s.href}`}>
+            <img src={`${b}/img/${s.img}.webp`} alt={`Proyecto ${s.title}`} loading={i ? 'lazy' : 'eager'} draggable="false" />
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class="cases-bar wrap">
+      <div class="cases-nav">
+        <p class="h3 cases-name"><span data-slide-title>{slides[0].title}</span></p>
+        <button type="button" class="circle-btn" aria-label="Caso anterior" data-prev><Icon name="chev" /></button>
+        <button type="button" class="circle-btn next" aria-label="Caso siguiente" data-next><Icon name="chev" /></button>
+      </div>
+      <Btn href={slides[0].href} data-slide-link>Ver caso de éxito</Btn>
+    </div>
+  </section>
+
+  <!-- Solo no sabes -->
+  <section class="nosabes wrap">
+    <h2 class="nosabes-title grad-v" aria-label="Solo no sabes lo que no sabes">
+      <span aria-hidden="true">Solo <span class="strike">no<i data-strike></i></span><br />sabes lo<br />que <span class="sun">no<img src={`${b}/svg/sunburst-no.svg`} alt="" data-spin="80" /></span><br />sabes</span>
+    </h2>
+    <div class="nosabes-copy">
+      <p class="h3" data-reveal>Porque no necesitas saberlo todo, solo necesitas tener claro tus objetivos.</p>
+      <p class="h3" data-reveal>Nosotros nos encargamos del resto.</p>
+      <div data-reveal><Btn href="/contacto">Te ayudamos a dar el salto</Btn></div>
+    </div>
+  </section>
+
+  <!-- Tres caminos -->
+  <section class="paths wrap">
+    <article class="path">
+      <div class="path-copy">
+        <h3 class="h2" data-split>Algunas marcas deben ser la envidia del mercado.</h3>
+        <div data-reveal><Btn href="/proyectos">Mira acá que lindos se ven nuestros trabajos</Btn></div>
+      </div>
+      <img class="path-art" src={`${b}/img/hand-envidia.webp`} alt="" loading="lazy" data-float="16" />
+    </article>
+    <article class="path rev">
+      <div class="path-copy">
+        <h3 class="h2" data-split>Otros negocios necesitan procesos de ventas eficientes.</h3>
+        <div data-reveal><Btn href="/think-grow">Acá están nuestras opiniones sobre el mercado</Btn></div>
+      </div>
+      <img class="path-art" src={`${b}/img/hand-oro.webp`} alt="" loading="lazy" data-float="12" />
+    </article>
+    <article class="path">
+      <div class="path-copy">
+        <h3 class="h2" data-split>Marcas, IA y una firme apuesta por contenidos cargados de valor.</h3>
+        <div data-reveal><Btn href="/servicios">Alcanza tus objetivos de marketing</Btn></div>
+      </div>
+      <img class="path-art ia" src={`${b}/img/hand-ia.webp`} alt="" loading="lazy" data-float="18" />
+    </article>
+  </section>
+
+  <!-- Servicios + corazón -->
+  <section class="problem">
+    <img class="rings rings-l" src={`${b}/svg/rings-left.svg`} alt="" aria-hidden="true" data-speed="-0.4" />
+    <img class="rings rings-r" src={`${b}/svg/rings-right.svg`} alt="" aria-hidden="true" data-speed="0.4" />
+    <div class="problem-copy wrap-narrow">
+      <p class="h3" data-split>Sea cual sea el problema de tu negocio, no solo vamos a transformar tus debilidades operativas en oportunidades, sino que también te vamos a mostrar cómo aprovechar al máximo tu marketing, tu producto y la automatización.</p>
+      <div data-reveal><Btn href="/servicios">Revisa todos nuestros servicios</Btn></div>
+    </div>
+    <img class="heart" src={`${b}/img/heart-hands.webp`} alt="Manos formando un corazón: ayudamos a todos los que lo necesiten" loading="lazy" data-reveal />
+  </section>
+
+  <!-- Video -->
+  <section class="video" data-video>
+    <img src={`${b}/img/video-bernardo.webp`} alt="Bernardo Gutierrez, fundador de Más Más, frente a la cámara" loading="lazy" data-parallax="0.06" />
+    <button type="button" class="play" aria-label="Reproducir video"><Icon name="play" /></button>
+  </section>
+
+  <!-- Testimonios -->
+  <section class="voices">
+    <h2 class="h1 pink voices-title wrap-narrow" data-split>A menudo decimos que no sabes lo que no sabes.</h2>
+    <img class="curve curve-a" src={`${b}/svg/curve-1.svg`} alt="" aria-hidden="true" />
+    <img class="curve curve-b" src={`${b}/svg/curve-2.svg`} alt="" aria-hidden="true" />
+    <p class="h2 voices-lede wrap-narrow" data-reveal>
+      Así que despreocúpate. Nuestro trabajo es
+      <span class="pill" tabindex="0" data-tip="Mauricio, armando la estrategia"><span><img src={`${b}/img/pill-1.webp`} alt="" /></span></span>
+      acompañarte para llevar tu negocio al siguiente
+      <span class="pill" tabindex="0" data-tip="Jorge, en plena sesión de fotos 📸"><span><img src={`${b}/img/pill-2.webp`} alt="" /></span></span>
+      nivel.
+    </p>
+    <p class="voices-note body"><img src={`${b}/svg/curve-3.svg`} alt="" aria-hidden="true" />la foto tiene un comentario 🪄</p>
+    <h3 class="h3 pink-2 voices-sub" data-reveal>Lo que dicen nuestros clientes 🫶🏽</h3>
+    <ul class="quotes" data-drag aria-label="Testimonios">
+      {testimonials.map((t) => (
+        <li class="quote">
+          <p class="body">{quote}</p>
+          <div class="quote-who">
+            <img src={`${b}/img/${t.img}.webp`} alt="" width="80" height="80" loading="lazy" />
+            <p><strong>{t.name}</strong><span>{t.role}</span></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Partners -->
+  <section class="partners wrap">
+    <h2 class="h2 pink-2" data-reveal>Nos aliamos a líderes tecnológicos</h2>
+    <ul>
+      {partners.map(([f, alt, w, h]) => <li data-reveal><img src={`${b}/img/${f}.webp`} alt={alt} width={w} height={h} loading="lazy" /></li>)}
+    </ul>
+  </section>
+
+  <TgfBanner />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: max(100svh, 640px); overflow: hidden; color: var(--pink); }
+  .hero-bg { position: absolute; inset: 0; }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background: rgba(24, 20, 22, 0.3); mix-blend-mode: color; }
+  .hero-bg::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(24, 20, 22, 0.35), rgba(24, 20, 22, 0) 30%, rgba(24, 20, 22, 0.25)); }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-claims { position: absolute; left: 58.1%; top: 41.2%; width: min(29.3vw, 556px); display: grid; gap: 0.6em; z-index: 2; }
+  .hero-mark { position: absolute; left: 3.2vw; right: 2vw; bottom: max(5vw, 40px); z-index: 2; }
+  .hero-mark .display { white-space: nowrap; line-height: 0.78; }
+  .hero-mark :global(.ch) { display: inline-block; }
+  .hero-mail { position: absolute; left: 20.1vw; top: -0.6em; transform: translateY(-100%); }
+
+  /* Historia */
+  .intro { position: relative; background: var(--grad-night); padding: clamp(90px, 9.3vw, 176px) 0 clamp(120px, 11vw, 220px); overflow: hidden; }
+  .intro-title { max-width: 13.6em; }
+
+  .intro-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 50.5% min(37vw, 702px); margin-top: clamp(80px, 9.6vw, 183px); }
+  .intro-note { justify-self: end; display: flex; align-items: flex-start; gap: 0.9em; margin-right: clamp(14px, 1.9vw, 36px); max-width: 15em; }
+  .intro-note span { width: clamp(110px, 8.4vw, 160px); font-size: clamp(12px, 0.95vw, 18px); line-height: 1.2; }
+  :global(.intro-arrow) { width: 58px; color: var(--lilac); margin-top: 0.4em; flex: none; }
+  .intro-copy { display: grid; gap: clamp(30px, 2.6vw, 50px); justify-items: start; }
+  .intro-small { margin-top: clamp(-10px, 1vw, 30px); }
+  .intro-last { margin-top: clamp(120px, 14vw, 260px); }
+  .circled { position: relative; white-space: nowrap; }
+  .circled img { position: absolute; left: -0.2em; right: -0.25em; top: 50%; width: calc(100% + 0.45em); height: 1.65em; transform: translateY(-50%) rotate(-10.9deg); pointer-events: none; }
+  .intro-art { position: absolute; left: -11.1%; bottom: 0; width: 58.5%; aspect-ratio: 1111 / 1222; pointer-events: auto; }
+  .intro-art img { position: absolute; height: auto; }
+  .ia-circle { left: 0; top: 0; width: 84%; }
+  .ia-sun { left: 60.8%; top: 6.6%; width: 40.1%; }
+  .ia-rock { left: 43.6%; top: 18.7%; width: 37.4%; transform: scaleX(-1); }
+  .ia-fist { left: 22.5%; top: 47.8%; width: 32.8%; transform: rotate(-9.34deg) scaleX(-1); }
+  .ia-point { left: 86%; top: 64.3%; width: 10.3%; transform: rotate(-8.49deg) scaleX(-1); }
+
+  /* Banda de logos */
+  .band { position: relative; z-index: 3; height: clamp(120px, 12.6vw, 240px); display: flex; align-items: center; overflow: hidden; background: var(--ink); border: 1px solid var(--pink); }
+  .band-track { display: flex; width: max-content; }
+  .band-row { display: flex; align-items: center; gap: clamp(50px, 5.3vw, 100px); padding-right: clamp(50px, 5.3vw, 100px); }
+  .band-row li { flex: none; }
+  .band-row img { max-width: none; height: clamp(46px, 6.5vw, 124px); width: auto; opacity: 0.85; transition: opacity 0.3s; }
+  .band-row li:first-child img { height: clamp(30px, 4.2vw, 80px); }
+  .band-row img:hover { opacity: 1; }
+
+  /* Casos */
+  .cases { padding: clamp(80px, 8.6vw, 164px) 0 clamp(60px, 6vw, 110px); overflow: hidden; }
+  .cases-title { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.4vw, 46px); text-align: center; }
+  :global(.spark) { width: clamp(22px, 1.9vw, 36px); color: var(--pink); flex: none; }
+  .cases-viewport { margin-top: clamp(40px, 4.5vw, 86px); padding-left: 4.8%; }
+  .cases-track { display: flex; gap: clamp(20px, 2vw, 40px); cursor: grab; touch-action: pan-y; }
+  .cases-track:active { cursor: grabbing; }
+  .case { flex: none; width: 90.2vw; aspect-ratio: 1714 / 878; border-radius: clamp(24px, 3.5vw, 67px); overflow: hidden; background: #f4f4f2; }
+  .case img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s var(--ease); user-select: none; -webkit-user-drag: none; }
+  .case.is-active img { transform: none; }
+  .case:not(.is-active) { cursor: pointer; }
+  .cases-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: clamp(24px, 2.4vw, 46px); }
+  .cases-nav { display: flex; align-items: center; gap: clamp(10px, 1vw, 20px); }
+  .cases-name { min-width: 6.5em; overflow: hidden; }
+  .cases-name span { display: inline-block; }
+  .circle-btn { width: clamp(42px, 2.9vw, 55px); aspect-ratio: 1; border: 2px solid var(--pink); border-radius: 50%; color: var(--pink); display: grid; place-items: center; transition: background 0.3s, color 0.3s; }
+  .circle-btn :global(svg) { width: 100%; }
+  .circle-btn.next :global(svg) { transform: scaleX(-1); }
+  .circle-btn:hover { background: var(--pink); color: var(--ink); }
+
+  /* Solo no sabes */
+  .nosabes { position: relative; padding: clamp(80px, 9vw, 170px) 0 clamp(90px, 9vw, 170px); }
+  .nosabes-title { font-family: var(--f-display); font-stretch: 125%; font-size: var(--fs-huge); line-height: 0.9; letter-spacing: -0.02em; font-weight: 400; }
+  .strike, .sun { position: relative; display: inline-block; }
+  .strike i { position: absolute; left: -0.05em; right: -0.15em; top: 42%; height: 0.12em; background: var(--lilac); transform-origin: left; }
+  .sun img { position: absolute; left: 50%; top: 50%; width: 1.75em; max-width: none; translate: -50% -50%; pointer-events: none; }
+  .nosabes-copy { display: grid; gap: clamp(24px, 2.4vw, 46px); justify-items: start; width: min(100%, 702px); margin: clamp(-60px, -3vw, -20px) 0 0 auto; position: relative; }
+  .nosabes-copy :global(.btn) { margin-top: clamp(20px, 2.5vw, 46px); }
+
+  /* Caminos */
+  .paths { display: grid; gap: clamp(60px, 6.4vw, 122px); padding-bottom: clamp(100px, 10vw, 190px); }
+  .path { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 2vw, 40px); }
+  .path-copy { display: grid; gap: clamp(30px, 3.7vw, 70px); justify-items: start; }
+  .path-art { width: min(100%, 560px); justify-self: center; }
+  .path-art.ia { width: min(100%, 520px); }
+  .path.rev .path-copy { order: 2; }
+
+  /* Problema + corazón */
+  .problem { position: relative; padding-top: clamp(60px, 5vw, 100px); background: linear-gradient(180deg, var(--ink) 40%, #0d1e83 100%); overflow: hidden; }
+  .problem-copy { position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; gap: clamp(30px, 2.6vw, 50px); }
+  .rings { position: absolute; width: clamp(200px, 25.7vw, 489px); }
+  .rings-l { left: -8%; top: 0; width: clamp(180px, 23.5vw, 446px); }
+  .rings-r { right: -6%; top: 22%; }
+  .heart { width: 82vw; max-width: none; margin: clamp(40px, 6vw, 120px) 0 0 9vw; position: relative; }
+
+  /* Video */
+  .video { position: relative; aspect-ratio: 1920 / 1080; max-height: 100svh; width: 100%; overflow: hidden; }
+  .video img { width: 100%; height: 100%; object-fit: cover; transition: transform 6s linear; }
+  .video.is-playing img { transform: scale(1.18) !important; }
+  .play { position: absolute; left: 50%; top: 50%; width: clamp(90px, 10.2vw, 193px); translate: -50% -50%; transition: transform 0.5s var(--ease); }
+  .play :global(svg) { width: 100%; height: auto; display: block; }
+  .play:hover { transform: scale(1.08); }
+  .video.is-playing .play { opacity: 0.4; }
+
+  /* Testimonios */
+  .voices { position: relative; padding: clamp(110px, 11.5vw, 220px) 0 clamp(60px, 6vw, 110px); text-align: center; overflow: hidden; }
+  .voices-lede { margin-top: clamp(60px, 7vw, 135px); }
+  .pill { display: inline-block; vertical-align: middle; position: relative; cursor: help; }
+  .pill > span { display: block; width: 3.46em; height: 0.86em; border-radius: 30px; overflow: hidden; transition: width 0.5s var(--ease); }
+  .pill img { width: 100%; height: 100%; object-fit: cover; }
+  .pill:hover > span, .pill:focus-visible > span { width: 5em; }
+  .pill::after {
+    content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 8px;
+    padding: 8px 14px; border-radius: 12px; background: var(--yellow-2); color: var(--ink);
+    font-family: var(--f-body); font-size: var(--fs-sm); white-space: nowrap; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, translate 0.4s var(--ease);
+  }
+  .pill:hover::after, .pill:focus-visible::after { opacity: 1; translate: -50% 0; }
+  .curve { position: absolute; pointer-events: none; }
+  .curve-a { left: -14.6%; top: 56%; width: 43.4%; }
+  .curve-b { right: -10%; top: 41%; width: 43.4%; }
+  .voices-note { display: inline-flex; align-items: flex-end; gap: 10px; margin: 6px 0 0 18vw; font-size: var(--fs-sm); }
+  .voices-note img { width: 26px; height: auto; }
+  .voices-sub { margin-top: clamp(40px, 4vw, 76px); }
+  .quotes { display: flex; gap: clamp(14px, 1.1vw, 20px); overflow-x: auto; padding: clamp(40px, 5.3vw, 100px) var(--gutter) 10px; scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; text-align: left; }
+  .quotes::-webkit-scrollbar { display: none; }
+  .quotes.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+  .quote { flex: none; width: min(85vw, 558px); display: flex; flex-direction: column; justify-content: space-between; gap: 30px; padding: clamp(20px, 1.6vw, 30px); border: 1px solid var(--cream); border-radius: 10px; scroll-snap-align: start; transition: background 0.4s, color 0.4s; user-select: none; }
+  .quote p.body { font-weight: 300; }
+  .quote:hover { background: var(--cream); color: var(--ink); }
+  .quote-who img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+  .quote-who p { margin-top: 10px; font-family: var(--f-display); font-stretch: 125%; display: grid; font-size: var(--fs-sm); }
+  .quote-who strong { font-weight: 600; font-size: 1.1em; }
+
+  /* Partners */
+  .partners { text-align: center; padding: clamp(40px, 5vw, 90px) 0 clamp(80px, 8vw, 150px); }
+  .partners ul { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: clamp(24px, 2.6vw, 50px); margin-top: clamp(30px, 2.6vw, 50px); }
+  .partners img { height: clamp(60px, 6.3vw, 120px); width: auto; transition: transform 0.4s var(--ease); }
+  .partners img:hover { transform: translateY(-6px); }
+
+  @media (max-width: 900px) {
+    .hero-claims { left: 24px; right: 24px; top: 30%; width: auto; }
+    .hero-claims p:last-child { display: none; }
+    .hero-mark { left: 12px; }
+    .hero-mail { left: 12px; }
+    .intro-grid { grid-template-columns: 1fr; width: calc(100% - 40px); margin-inline: auto; gap: 30px; }
+    .intro-note { justify-self: start; flex-direction: row-reverse; }
+    .intro-last { margin-top: 40px; }
+    .intro { padding-bottom: 0; }
+    .intro-art { position: relative; left: -20%; width: 120%; margin-top: 40px; }
+    .path { grid-template-columns: 1fr; }
+    .path.rev .path-copy { order: 0; }
+    .path-art { width: 80%; }
+    .nosabes-copy { margin-top: 40px; }
+    .heart { width: 125vw; margin-left: -12vw; }
+    .rings { display: none; }
+    .hero-mail { top: -1.6em; }
+    .voices-note { margin-left: 30vw; }
+  }
+</style>

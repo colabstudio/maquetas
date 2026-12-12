@@ -1,0 +1,239 @@
+/* ---------- Tokens (Figma "Sitio ++") ---------- */
+:root {
+  --ink: #181416;
+  --cream: #fffdf5;
+  --pink: #f29eac;
+  --pink-2: #ff99ab;
+  --lilac: #b6a2f9;
+  --yellow: #ffe20d;
+  --yellow-2: #fce66d;
+  --blue: #052ebc;
+  --grey: #d9d9d9;
+
+  --grad-text: linear-gradient(265.8deg, var(--pink-2) 0%, var(--lilac) 100%);
+  --grad-v: linear-gradient(180deg, var(--pink-2) 0%, var(--lilac) 100%);
+  --grad-night: linear-gradient(180deg, var(--ink) 48%, var(--blue) 142%);
+
+  /* Akzidenz-Grotesk BQ Extended no tiene licencia web libre: se usa Archivo al 125 % de ancho */
+  --f-display: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-body: 'Rubik', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Escala: tamaños del Figma (lienzo 1900 px) que bajan con el ancho */
+  --fs-mega: clamp(4.6rem, 18.2vw, 346px);   /* 350 */
+  --fs-huge: clamp(3.4rem, 13vw, 250px);     /* 250 */
+  --fs-xl: clamp(3rem, 10.5vw, 200px);       /* 200 */
+  --fs-h1: clamp(2.1rem, 4.74vw, 90px);      /* 90 */
+  --fs-h2: clamp(1.55rem, 2.63vw, 50px);     /* 50 */
+  --fs-h3: clamp(1.3rem, 2.1vw, 40px);       /* 40 */
+  --fs-h4: clamp(1.1rem, 1.58vw, 30px);      /* 30 */
+  --fs-body: clamp(1rem, 1.05vw, 20px);      /* 20 */
+  --fs-sm: clamp(0.875rem, 0.8vw, 15px);     /* 15 */
+
+  --gutter: clamp(20px, 6.3vw, 240px);
+  --max: 1420px;
+  --narrow: 1132px;
+  --radius: clamp(20px, 2.1vw, 40px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: clamp(70px, 7vw, 130px);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--f-body);
+  font-size: var(--fs-body);
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body[data-theme='light'] { background: var(--cream); color: var(--ink); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, h3, h4, ul, figure { margin: 0; }
+h1, h2, h3, h4 { font-weight: 400; }
+ul { padding: 0; list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+::selection { background: var(--pink); color: var(--ink); }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.wrap-narrow { width: min(100% - 2 * var(--gutter), var(--narrow)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Tipografía */
+.display, .h1, .h2, .h3, .h4, .t-display {
+  font-family: var(--f-display);
+  font-stretch: 125%;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+}
+.display { font-size: var(--fs-mega); line-height: 0.95; letter-spacing: -0.02em; }
+.h1 { font-size: var(--fs-h1); line-height: 1.08; }
+.h2 { font-size: var(--fs-h2); }
+.h3 { font-size: var(--fs-h3); }
+.h4 { font-size: var(--fs-h4); }
+.lead { font-family: var(--f-display); font-stretch: 125%; font-size: var(--fs-body); line-height: 1.3; }
+.body { font-family: var(--f-body); font-size: var(--fs-body); line-height: 1.35; }
+.small { font-size: var(--fs-sm); }
+.pink { color: var(--pink); }
+.pink-2 { color: var(--pink-2); }
+.yellow { color: var(--yellow); }
+.grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-v { background: var(--grad-v); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Grano (textura "indi" del Figma) */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  background: url('/masmas/img/grain.webp') center / 1100px auto repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+  animation: grain 1.2s steps(4) infinite;
+}
+body[data-theme='light'] .grain { opacity: 0.12; }
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(2%, 2%); }
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  --c: var(--cream);
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: clamp(14px, 1.05vw, 20px) clamp(22px, 1.6vw, 30px);
+  border: 2px solid var(--c);
+  border-radius: 60px;
+  color: var(--c);
+  font-family: var(--f-display);
+  font-stretch: 125%;
+  font-size: var(--fs-body);
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+}
+.btn .arrow { width: 43px; height: 15px; flex: none; transition: transform 0.5s var(--ease); }
+.btn:hover { color: var(--ink); }
+.btn:hover::before { transform: none; }
+.btn:hover .arrow { transform: translateX(6px); }
+.btn.dark { --c: var(--ink); }
+.btn.dark:hover { color: var(--cream); }
+.btn.is-sending { opacity: 0.6; pointer-events: none; }
+
+/* Píldora de correo (hello@2m.lat) */
+.mail {
+  --c: var(--pink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  height: 2em;
+  padding: 0 1.4em 0 1.1em;
+  border: 2px solid var(--c);
+  border-radius: 50px;
+  color: var(--c);
+  font-family: var(--f-body);
+  font-size: var(--fs-body);
+  white-space: nowrap;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+}
+.mail svg { width: 1.1em; height: 1.1em; transition: transform 0.5s var(--ease); }
+.mail:hover { background: var(--c); color: var(--ink); }
+.mail:hover svg { transform: translate(3px, -3px) rotate(-8deg); }
+.mail.dark { --c: var(--ink); }
+.mail.dark:hover { color: var(--cream); }
+.mail.lg { font-size: clamp(1.15rem, 1.85vw, 35px); }
+
+/* Etiqueta (chip) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5em 2.5em;
+  border: 1px solid currentColor;
+  border-radius: 50px;
+  font-family: var(--f-display);
+  font-stretch: 125%;
+  font-size: var(--fs-body);
+  line-height: 1;
+  white-space: nowrap;
+}
+.tag.sm { padding: 0.5em 1.5em; }
+button.tag { transition: background 0.35s var(--ease), color 0.35s var(--ease); }
+button.tag:hover, button.tag.is-active { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+
+/* Enlace con degradado subrayado */
+.link-grad {
+  font-family: var(--f-display);
+  font-stretch: 125%;
+  font-size: var(--fs-h3);
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--pink-2);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  display: inline-block;
+  transition: transform 0.4s var(--ease);
+}
+.link-grad:hover { transform: translateX(8px); }
+
+/* ---------- Tarjetas con degradado (Growth Formula, contexto, etc.) ---------- */
+.grad-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--ink);
+  background: url('/masmas/img/gradient.webp') center / cover;
+}
+
+/* ---------- Reveal ---------- */
+html.js [data-reveal] { opacity: 0; transform: translateY(40px); }
+html.js [data-split] .w { display: inline-block; opacity: 0; transform: translateY(0.4em); }
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal], html.js [data-split] .w { opacity: 1; transform: none; }
+  .grain { animation: none; }
+}
+
+/* Sección CTA final */
+.cta {
+  position: relative;
+  padding: clamp(110px, 12vw, 260px) 0 clamp(110px, 14vw, 260px);
+  background: var(--grad-night);
+  text-align: center;
+}
+body[data-theme='light'] .cta { background: linear-gradient(165deg, rgba(5, 46, 188, 0) 55%, var(--lilac) 105%); }
+.cta .h1 { max-width: 1316px; margin: 0 auto clamp(36px, 3.2vw, 60px); }
+
+.icon { display: inline-block; flex: none; height: auto; overflow: visible; }
+body[data-header='blog'] main { padding-top: clamp(84px, 7.6vw, 145px); }

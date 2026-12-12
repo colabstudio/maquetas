@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import { services } from '../data/site.js';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const team = [
+  { name: 'Bernardo Gutiérrez', img: 'team-bernardo' },
+  { name: 'Jose Luis Calderón', img: 'serv-1' },
+];
+---
+
+<Base title="Nosotros" description="Más Más existe en la intersección del marketing, el diseño, la tecnología, los datos y la creatividad.">
+  <section class="n-hero">
+    <div class="n-orbit" aria-hidden="true">
+      <img class="n-planet" src={`${b}/img/nos-2006.webp`} alt="" data-float="20" />
+      <span class="n-ring"></span>
+      <span class="n-moon"></span>
+    </div>
+    <h1 class="n-title grad-text">
+      <span class="n-t1" data-rise>Ve más allá.</span>
+      <span class="n-t2" data-rise>Ve más lejos</span>
+    </h1>
+    <img class="n-binoculars" src={`${b}/img/nos-binoculars.webp`} alt="" aria-hidden="true" data-speed="-0.12" />
+    <div class="grad-card n-card wrap" data-reveal>
+      <p class="h1" data-split>Existimos en la intersección del Marketing, Diseño, Tecnología, Datos y Creatividad.</p>
+      <p class="h3">(++) es un tipo de agencia y consultora poco común. Somos un equipo pequeño y ágil, estamos siempre en beta y hemos estado superando nuestras expectativas durante más de una década.</p>
+    </div>
+  </section>
+
+  <section class="manifest wrap" aria-labelledby="manifest-t">
+    <h2 id="manifest-t" class="h2 pink" data-reveal>Manifiesto</h2>
+    <div class="manifest-cols lead">
+      <div data-reveal>
+        <p>En el epicentro de la evolución digital hoy se redefine todo, existe una encrucijada única donde convergen el marketing, el diseño, la tecnología, los datos y la creatividad. Esta convergencia no es el resultado de un momento fugaz; incorpora miles de horas de dedicación, comprensión, aprendizaje y experimentación. En (++), a partir de esta alquimia profunda, hemos creado un motor poderoso para construir estrategias destinadas a crecer y triunfar.</p>
+        <p><strong>La simplicidad es nuestro mantra.</strong></p>
+        <p>Al combinar la simplicidad con un toque de sorpresa inesperada, cautivamos al público y fomentamos conexiones genuinas. Cuando se domina la simplicidad, las marcas no sólo comunican; trascienden. Se embarcan en caminos estratégicos que no sólo las hace exitosas, sino monumentales.</p>
+      </div>
+      <div data-reveal>
+        <p>Hacemos que todo suceda usando nuestra fuerza de 3 ejes. Es entonces cuando las operaciones, el diseño y el desarrollo se combinan a la perfección para ofrecer productos que se vean bien, funcionen excelentemente y brinden resultados.</p>
+        <p>Nacimos en Chile, nuestras raíces latinoamericana son profundas, pero nuestra visión no tiene límites. Hoy no tenemos fronteras, con la firme convicción de que América Latina no es sólo una tierra nueva, sino un faro de liderazgo e innovación. Nuestra ambición es que esta vibrante región dé origen a líderes y empresas que no sólo darán forma a nuestro mundo sino transformarlo para mejor.</p>
+        <p>Con nosotros, no estás a oscuras, estarás en el juego. Juntos, podemos crear un trabajo distintivo, divergente y competitivo en un panorama digital en constante cambio.</p>
+      </div>
+    </div>
+    <p class="h3 grad-text manifest-end" data-reveal>(++), donde sucede lo extraordinario todos los días.</p>
+  </section>
+
+  <section class="caps">
+    <h2 class="caps-title" data-rise>Servicios y Capacidades</h2>
+    <img class="caps-hand" src={`${b}/img/nos-2072.webp`} alt="" aria-hidden="true" loading="lazy" data-float="16" />
+    <div class="wrap-narrow caps-copy">
+      <p class="h1 pink-2" data-split>Ayudamos a vender cosas increíbles a los compradores más difíciles del mundo.</p>
+      <p class="h3" data-reveal>Trabajamos para expertos en marketing y ventas. Hacemos que las marcas brillen, en industrias donde vender es complejo, largo y con mucha competencia. Nuestra experiencia en industrias es larga como Salud, SaaS, Inmobiliaria, Software, Finanzas, Consultoría, Ingeniería, entre otras.</p>
+    </div>
+    <div class="clients wrap-narrow" aria-label="Algunos de nuestros clientes">
+      <img src={`${b}/img/clients-1.webp`} alt="Clientes: Spazio Body Tech, Time, ACF Technologies, Gasco, Lab4U, Prodoc, Faunimals, Komatsu, La María y la Cota, Link Medical, RLA, Nimbi, Sura, Gorila Amarillo, Sintoniza, Tapiz, Travel Security, Roche, Firefly Workshop, Fracttal, Novartis, Bristol Myers Squibb, Samsonite, Telepizza, Calvin Klein, AstraZeneca, Pernod Ricard" loading="lazy" data-reveal />
+      <img src={`${b}/img/clients-2.webp`} alt="Clientes: PayPal, Majical, Proases Ingeniería, Dermeleve, AFE, MSD, Sernamar, Farma Uno, Lagos" loading="lazy" data-reveal />
+    </div>
+  </section>
+
+  <section class="rows wrap" aria-label="Servicios">
+    {services.map((s, i) => (
+      <article class:list={['row', i % 2 && 'rev']}>
+        <div class="row-img"><img src={`${b}/img/${s.img}.webp`} alt="" loading="lazy" data-parallax="0.06" /></div>
+        <div class="row-card" data-reveal>
+          <h3 class="h2">{s.title.map((t, k) => (k === 1 ? <span class="pink-2">{t}</span> : t))}</h3>
+          <Btn href={`/servicios#${s.id}`}>{s.cta}</Btn>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="tools wrap-narrow">
+    <h2 class="h1 pink-2" data-split>Estamos en la industria que está redefiniendo el Marketing, a través de la Automatización, Inteligencia Artificial y Tecnología Martech.</h2>
+    <p class="h3" data-reveal>En (++) abrazamos la automatización y la Inteligencia Artificial, ponemos a disposición de nuestros clientes más de 50 herramientas.</p>
+    <img class="tools-logos" src={`${b}/img/nos-partners.webp`} alt="Herramientas y alianzas: Semrush, Adobe Creative Cloud, Google for Retail, Google Workspace, Google Partners, OpenAI ChatGPT, HubSpot, Hotjar, Buffer, Shopify, Adobe Stock, Zapier, Dropbox, Feedly, Figma, Meta Business Partner, Mailchimp, Looker, Asana, LinkedIn Marketing Solutions, Windsor.ai, WooCommerce, IBM Watson" loading="lazy" data-reveal />
+  </section>
+
+  <section class="next" id="equipo">
+    <h2 class="next-title grad-text" data-reveal>¿Quiénes serán los próximos partners para el éxito de tu negocio?</h2>
+    <img class="next-hands" src={`${b}/img/nos-2047.webp`} alt="" aria-hidden="true" loading="lazy" data-speed="-0.15" />
+    <ul class="team wrap">
+      {team.map((t) => (
+        <li class="member" data-reveal>
+          <div class="member-img"><img src={`${b}/img/${t.img}.webp`} alt="" loading="lazy" /></div>
+          <div class="member-card">
+            <p class="h2 pink-2">{t.name}</p>
+            <Btn href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</Btn>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .n-hero { position: relative; padding-top: clamp(150px, 18vw, 346px); overflow: hidden; }
+  .n-orbit { position: absolute; inset: 0; pointer-events: none; }
+  .n-planet { position: absolute; right: 21%; top: clamp(20px, 1.5vw, 29px); width: clamp(150px, 19.2vw, 364px); }
+  .n-ring { position: absolute; left: 34%; top: -8%; width: 80.6vw; height: 16.5vw; border: 1.5px solid var(--yellow-2); border-radius: 50%; transform: rotate(23deg); transform-origin: 30% 50%; }
+  .n-moon { position: absolute; left: 43.6%; top: clamp(40px, 4.4vw, 84px); width: clamp(26px, 3.2vw, 60px); aspect-ratio: 1; background: var(--cream); border-radius: 50%; }
+  .n-title { background: linear-gradient(100deg, var(--pink-2) 0%, var(--lilac) 100%); position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; font-family: var(--f-display); font-stretch: 125%; font-weight: 400; line-height: 1; }
+  .n-title span { background: inherit; -webkit-background-clip: text; background-clip: text; }
+  .n-t1 { font-size: clamp(2.4rem, 5.3vw, 100px); }
+  .n-t2 { font-size: var(--fs-xl); line-height: 0.95; }
+  .n-binoculars { position: relative; z-index: 2; width: clamp(200px, 28.7vw, 544px); margin: clamp(-120px, -5.6vw, -40px) auto 0; left: -2.3%; }
+  .n-card { position: relative; z-index: 3; margin-top: -3px; padding: clamp(36px, 5.3vw, 100px) clamp(30px, 5.3vw, 100px) clamp(40px, 7.9vw, 150px); display: grid; gap: clamp(30px, 2.6vw, 50px); }
+  .n-card .h1, .n-card .h3 { max-width: 1131px; }
+
+  .manifest { padding: clamp(80px, 8.2vw, 155px) 0 0; display: grid; gap: clamp(30px, 2.6vw, 50px); }
+  .manifest-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .manifest-cols > div { display: grid; gap: 1.2em; align-content: start; }
+  .manifest-end { justify-self: end; max-width: 698px; margin-top: clamp(30px, 5vw, 100px); background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .caps { position: relative; padding-top: clamp(100px, 11vw, 210px); overflow: hidden; }
+  .caps-title {
+    font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: var(--fs-xl); line-height: 1; white-space: nowrap;
+    background: url('/masmas/img/fill-servicios.webp') left center / 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-left: -1.6vw; width: max-content;
+  }
+  .caps-hand { position: absolute; right: 19%; top: clamp(120px, 15vw, 290px); width: clamp(180px, 27vw, 515px); z-index: 2; }
+  .caps-copy { position: relative; display: grid; gap: clamp(30px, 4.2vw, 80px); margin-top: clamp(80px, 9vw, 175px); }
+  .caps-copy .h1 { max-width: 13em; }
+  .clients { display: grid; gap: 30px; margin-top: clamp(60px, 6vw, 120px); }
+  .clients img { width: 100%; height: auto; }
+
+  .rows { display: grid; gap: clamp(30px, 4.7vw, 90px); padding: clamp(100px, 10vw, 190px) 0 clamp(60px, 6vw, 110px); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .row-img { border-radius: var(--radius); overflow: hidden; min-height: clamp(260px, 23.7vw, 450px); }
+  .row-img img { width: 100%; height: 100%; object-fit: cover; }
+  .row-card { border: 1px solid var(--cream); border-radius: var(--radius); padding: clamp(30px, 7vw, 132px); display: grid; align-content: center; justify-items: start; gap: clamp(24px, 2.1vw, 40px); transition: background 0.4s; }
+  .row-card:hover { background: rgba(255, 253, 245, 0.04); }
+  .row.rev .row-img { order: 2; }
+
+  .tools { display: grid; gap: clamp(30px, 4.2vw, 80px); padding: clamp(60px, 6vw, 110px) 0 clamp(80px, 8vw, 150px); }
+  .tools-logos { width: 100%; max-width: 1152px; margin-top: clamp(20px, 2.6vw, 50px); }
+
+  .next { position: relative; padding-bottom: clamp(60px, 6vw, 110px); overflow: hidden; }
+  .next-title { font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: clamp(2.6rem, 7.9vw, 150px); line-height: 1; text-align: center; margin: 0 -3vw; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .next-hands { position: relative; z-index: 2; width: clamp(280px, 41.4vw, 787px); margin: clamp(-120px, -5vw, -40px) auto 0; left: -8%; }
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; margin-top: clamp(-160px, -8vw, -60px); align-items: start; }
+  .member:nth-child(2) { margin-top: clamp(-200px, -5.4vw, -60px); }
+  .member-img { border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; aspect-ratio: 700 / 450; }
+  .member-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .member:hover .member-img img { transform: scale(1.05); }
+  .member-card { margin-top: 20px; border: 1px solid var(--cream); border-radius: var(--radius); padding: clamp(30px, 4.2vw, 80px) clamp(24px, 3.2vw, 60px); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 800px) {
+    .manifest-cols, .row, .team { grid-template-columns: 1fr; }
+    .row.rev .row-img { order: 0; }
+    .member:nth-child(2) { margin-top: 0; }
+    .caps-hand { position: relative; right: auto; top: auto; margin: 30px 0 0 auto; display: block; width: 60%; }
+    .team { margin-top: 30px; }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Cta from '../components/Cta.astro';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/rubik/300.css';
+import '@fontsource/rubik/400.css';
+import '@fontsource/rubik/700.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  theme?: 'dark' | 'light';
+  header?: 'main' | 'blog';
+  cta?: boolean;
+  footer?: 'light' | 'dark';
+}
+const {
+  title,
+  description = 'Más Más (++): marketing, branding, tecnología y automatización para marcas que quieren crecer.',
+  theme = 'dark',
+  header = 'main',
+  cta = true,
+  footer = theme === 'light' ? 'dark' : 'light',
+} = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Más Más (++)</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#181416" />
+    <link rel="icon" href={`${b}/svg/logo-plus.svg`} type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <ClientRouter />
+  </head>
+  <body data-theme={theme} data-header={header}>
+    <a href="#main" class="sr-only">Saltar al contenido</a>
+    <Header variant={header} />
+    <main id="main">
+      <slot />
+    </main>
+    {cta && <Cta tone={theme === 'light' ? 'light' : 'dark'} />}
+    <Footer tone={footer} />
+    <div class="grain" aria-hidden="true"></div>
+    <script>
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>
