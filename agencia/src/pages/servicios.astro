@@ -62,14 +62,14 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   .s-card { position: relative; margin-top: clamp(-200px, -9.5vw, -60px); padding: clamp(36px, 7.9vw, 150px); display: grid; gap: clamp(30px, 2.6vw, 50px); }
   .s-card .h1 { max-width: 1133px; }
   .s-card .h3 { max-width: 1133px; }
-  .s-goal { position: relative; padding: clamp(80px, 7vw, 133px) 0 clamp(80px, 7vw, 140px); overflow: hidden; }
+  .s-goal { position: relative; padding: clamp(80px, 7vw, 133px) 0 clamp(80px, 7vw, 140px); overflow-x: clip; }
   .huge { font-family: var(--f-display); font-stretch: 125%; font-weight: 400; font-size: var(--fs-xl); line-height: 0.9; letter-spacing: -0.02em; }
   .s-goal .huge { max-width: 1377px; position: relative; z-index: 2; }
   .s-heart { position: absolute; right: -2%; top: 26%; width: clamp(260px, 41.6vw, 791px); z-index: 1; pointer-events: none; }
-  .s-index { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: clamp(60px, 6vw, 110px); }
+  .s-index { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: clamp(60px, 6vw, 110px); }
   .s-index .tag { transition: background 0.35s, color 0.35s; }
   .s-index .tag:hover { background: var(--cream); color: var(--ink); }
-  .s-list { display: grid; gap: clamp(110px, 10.5vw, 200px); padding-bottom: clamp(40px, 6vw, 120px); }
+  .s-list { position: relative; z-index: 2; display: grid; gap: clamp(110px, 10.5vw, 200px); padding-bottom: clamp(40px, 6vw, 120px); }
   .svc { display: grid; gap: clamp(40px, 4.2vw, 80px); scroll-margin-top: 40px; }
   .svc-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 1420 / 900; }
   .svc-img img { width: 100%; height: 100%; object-fit: cover; }

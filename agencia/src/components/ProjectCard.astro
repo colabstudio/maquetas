@@ -14,7 +14,7 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   </div>
 </article>
 <style>
-  .pcard { display: grid; gap: clamp(30px, 4.2vw, 80px); }
+  .pcard { position: relative; display: grid; gap: clamp(30px, 4.2vw, 80px); }
   .pcard-img { display: block; border-radius: var(--radius); overflow: hidden; aspect-ratio: 701 / 554; }
   .pcard-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
   .pcard:hover .pcard-img img { transform: scale(1.06); }

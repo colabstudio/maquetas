@@ -43,80 +43,52 @@ export const services = [
   },
 ];
 
+// Proyectos del portafolio de Iso Valencia (Colab.Studio). Textos breves: completar con el contexto real de cada uno.
 export const projects = [
   {
-    slug: 'gasco',
-    client: 'Gasco',
-    img: 'proj-gasco',
-    hero: 'gasco-laptop',
-    pre: 'Aportando a un futuro energético más sostenible con ',
+    slug: 'nueve-5',
+    client: 'Nueve 5',
+    img: 'p-nueve5',
+    pre: 'Sitio web y material de punto de venta para ',
+    tags: ['Entornos Digitales', 'Branding'],
+    lede: 'Sitio web y pendón para la marca de agua Nueve 5.',
+    services: ['Diseño UI', 'Diseño web', 'Material de punto de venta'],
+    gallery: ['p-nueve5-pendon'],
+  },
+  {
+    slug: 'casa-monedas',
+    client: 'Casa Monedas',
+    img: 'p-casamonedas',
+    pre: 'Un sitio de escritorio y móvil para ',
     tags: ['Entornos Digitales'],
-    allTags: ['Branding', 'Entornos Digitales', 'IA, Automatización y Martech', 'Growth'],
-    lede: 'Proveedora de gas y energía con más de 150 años de historia.',
-    context: ['Gasco es una proveedora de gas y energía con más de 150 años de historia.', 'Actualmente, es una de las empresas más grandes y abastece cientos de hogares y negocios de Chile.'],
-    teamTitle: 'Un trabajo en equipo',
-    teamText: 'El trabajo conjunto nace en el año 2018 con el desafío de realizar un sitio web exclusivo para el programa de sostenibilidad de la empresa.',
-    body: [
-      'Para ellos se trabajó sobre las presentaciones internas, las acciones de comunicación, y se realizaron entrevistas. Todo lo recolectado y aprendido, se tradujo en una web que refleja el compromiso que Gasco tiene con los Objetivos de Desarrollo Sostenible, propuestos por las Naciones Unidas.',
-      'Este sitio de navegación moderna, tiene la función de comunicar todas las acciones que Gasco realiza en sus áreas y fue pensado para ser escalable. El sitio web es adaptativo con el fin de generar un crecimiento orgánico sin perder de vista la esencia y el compromiso de sostenibilidad de la marca.',
-    ],
-    services: ['Diseño UI/UX', 'Arquitectura de contenido', 'Desarrollo de contenido', 'Desarrollo web'],
+    lede: 'Diseño del sitio web de Casa Monedas, en escritorio y móvil.',
+    services: ['Diseño UI', 'Diseño web', 'Versión móvil'],
+    gallery: ['p-casamonedas-2', 'p-casamonedas-3'],
+    tall: 'p-casamonedas-movil',
   },
   {
-    slug: 'sintoniza',
-    client: 'Sintoniza',
-    img: 'proj-sintoniza',
-    pre: 'Desarrollando organizaciones conscientes para entornos cambiantes con ',
-    tags: ['Branding', 'Entornos Digitales', 'Growth'],
-    // muestra
-    lede: 'Consultora que acompaña a equipos y organizaciones en procesos de cambio.',
-    context: ['Sintoniza trabaja con empresas que necesitan adaptarse rápido sin perder a su gente en el camino.', 'Buscaban una marca y un sitio que explicaran su método con la misma claridad con que lo aplican.'],
-    teamTitle: 'Una marca para el cambio',
-    teamText: 'Construimos una identidad flexible y un sitio que ordena sus servicios por tipo de desafío, no por catálogo.',
-    body: [
-      'El proceso partió con entrevistas al equipo fundador y a clientes actuales. De ahí salió un relato centrado en las personas, que guía el tono de toda la comunicación.',
-      'El sitio se pensó para crecer: cada nuevo programa se suma como un módulo, y el blog alimenta la estrategia de contenidos y captación.',
-    ],
-    services: ['Estrategia de Posicionamiento', 'Identidad y Arquitectura de Marca', 'Diseño UI/UX', 'Desarrollo web'],
+    slug: 'nemergy',
+    client: 'Nemergy',
+    img: 'p-nemergy',
+    pre: 'Identidad visual para ',
+    tags: ['Branding'],
+    lede: 'Identidad visual para Nemergy.',
+    services: ['Identidad visual', 'Diseño de logo', 'Sistema gráfico'],
+    gallery: ['p-nemergy-2', 'p-nemergy-3'],
   },
   {
-    slug: 'faunimals',
-    client: 'Faunimals',
-    img: 'proj-faunimals',
-    pre: 'Creando un espacio para los más queridos de la casa para ',
-    tags: ['Branding', 'Entornos Digitales', 'Growth'],
-    // muestra
-    lede: 'Tienda y clínica para mascotas en Ñuñoa.',
-    context: ['Faunimals nació como una tienda de barrio para perros y gatos.', 'Querían una marca cercana, que se notara en el local, en la papelería y en redes.'],
-    teamTitle: 'Una marca con cola',
-    teamText: 'Diseñamos una identidad juguetona, con dos personajes que acompañan cada pieza, desde las tarjetas hasta el e-commerce.',
-    body: [
-      'El sistema gráfico se apoya en un amarillo intenso y un azul de contraste, fáciles de reconocer en la calle y en pantalla.',
-      'La tienda online se pensó para compras recurrentes: alimento, arena y accesorios en pocos clics.',
-    ],
-    services: ['Naming', 'Diseño de Logo', 'Sistema de Diseño', 'E-commerce'],
-  },
-  {
-    slug: 'time',
-    client: 'Time',
-    img: 'proj-time',
-    pre: 'Cooperando con ',
-    post: ' para aprender a cuidar el cuerpo',
-    tags: ['Growth'],
-    // muestra
-    lede: 'Centro de bienestar y entrenamiento consciente.',
-    context: ['Time enseña a moverse mejor y a escuchar el cuerpo.', 'Necesitaban llenar sus clases sin depender solo del boca a boca.'],
-    teamTitle: 'Crecer con propósito',
-    teamText: 'Armamos una estrategia de captación con contenidos educativos y campañas segmentadas por disciplina.',
-    body: [
-      'Cada clase tiene su propio embudo, con piezas de contenido que responden las dudas más comunes antes de la primera visita.',
-      'Medimos todo en un tablero simple para ajustar la inversión cada semana.',
-    ],
-    services: ['Generación de Demanda', 'Publicidad PPC', 'Emails & Workflows', 'Analítica Digital'],
+    slug: 'anzus',
+    client: 'Anzus',
+    img: 'p-anzus',
+    pre: 'Identidad y papelería para ',
+    tags: ['Branding'],
+    lede: 'Identidad visual y papelería para Anzus.',
+    services: ['Identidad visual', 'Diseño de logo', 'Papelería'],
+    gallery: ['p-anzus-2'],
   },
 ];
 
-export const projectFilters = ['Branding', 'Entornos Digitales', 'IA, Automatización y Martech', 'Growth'];
+export const projectFilters = ['Branding', 'Entornos Digitales'];
 
 // Think & Grow. cat = filtro del menú (marketing | negocios | branding | tecnología)
 export const posts = [
