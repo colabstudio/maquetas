@@ -8,13 +8,13 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Grilla del Figma: dos columnas, la derecha 145 px más abajo
 const by = (s) => projects.find((p) => p.slug === s);
 const left = [by('nueve-5'), by('nemergy')];
-const right = [by('casa-monedas'), by('anzus')];
+const right = [by('banco-central'), by('anzus')];
 ---
 
 <Base title="Proyectos" description="Proyectos de Agencia: branding, entornos digitales, IA y growth.">
   <section class="p-hero">
     <h1 class="p-mega hscroll" data-hscroll>Proyectos</h1>
-    <img class="p-brain" src={`${b}/img/proy-cerebro.webp`} alt="" aria-hidden="true" data-speed="0.9" />
+    <img class="p-brain" src={`${b}/img/proy-cerebro.webp`} alt="" aria-hidden="true" data-speed="0.5" />
     <div class="p-intro wrap-narrow">
       <p class="h1 pink-2" data-split>Impulsando crecimiento e innovación.</p>
       <p class="h3" data-reveal>Estamos comprometidos en guiarte a través de las complejidades de la transformación digital, desbloqueando así nuevos caminos para que tu negocio prospere.</p>

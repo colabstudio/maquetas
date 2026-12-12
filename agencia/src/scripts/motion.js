@@ -148,7 +148,7 @@ function initDepth() {
   });
   $$('[data-speed]').forEach((el) => {
     const s = parseFloat(el.dataset.speed);
-    gsap.to(el, { yPercent: s * 100, ease: 'none', scrollTrigger: { trigger: el, start: 'clamp(top bottom)', end: 'clamp(bottom top)', scrub: true } });
+    gsap.to(el, { yPercent: s * 100, ease: 'none', scrollTrigger: { trigger: el, start: 'clamp(top bottom)', end: 'clamp(bottom top)', scrub: 1.4 } });
   });
   $$('[data-float]').forEach((el, i) => {
     const amp = parseFloat(el.dataset.float) || 14;
