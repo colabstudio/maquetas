@@ -20,7 +20,7 @@ const social = [['iso@colabstudio.cl', 'mailto:iso@colabstudio.cl'], ['Bēhance'
     <>
       <a href={`${b}/`} class="logo" aria-label="Agencia, ir al inicio" data-logo>
         <img class="logo-ring" src={`${b}/svg/logo-ring.svg`} alt="" width="302" height="305" data-logo-ring />
-        <img class="logo-plus" src={`${b}/svg/logo-plus.svg`} alt="" width="153" height="71" />
+        <img class="logo-plus" src={`${b}/svg/logo-mark.svg`} alt="" width="100" height="100" />
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-burger>
         <Icon name="arrow" class="menu-arrow" />
@@ -34,7 +34,7 @@ const social = [['iso@colabstudio.cl', 'mailto:iso@colabstudio.cl'], ['Bēhance'
           <Icon name="burger" />
         </button>
         <a href={`${b}/think-grow`} class="tg-logo" aria-label="Think & Grow, inicio del blog">
-          <img src={`${b}/svg/thinkgrow.svg`} alt="" width="349" height="41" />
+          <img src={`${b}/svg/thinkgrow.svg`} alt="" width="262" height="41" />
         </a>
       </div>
       <nav class="tg-nav" aria-label="Categorías">
@@ -55,7 +55,7 @@ const social = [['iso@colabstudio.cl', 'mailto:iso@colabstudio.cl'], ['Bēhance'
   </div>
   <a href={`${b}/`} class="logo menu-logo" aria-label="Agencia, ir al inicio">
     <img class="logo-ring" src={`${b}/svg/logo-ring.svg`} alt="" width="302" height="305" data-logo-ring />
-    <img class="logo-plus" src={`${b}/svg/logo-plus.svg`} alt="" width="153" height="71" />
+    <img class="logo-plus" src={`${b}/svg/logo-mark.svg`} alt="" width="100" height="100" />
   </a>
   <button class="menu-close" type="button" aria-label="Cerrar menú" data-menu-close>
     <Icon name="close" />
@@ -99,8 +99,8 @@ const social = [['iso@colabstudio.cl', 'mailto:iso@colabstudio.cl'], ['Bēhance'
     transition: transform 0.6s var(--ease), opacity 0.4s;
   }
   .logo-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .logo-plus { position: relative; width: 50.6%; height: auto; margin-top: 2%; transition: transform 0.5s var(--ease); }
-  .logo:hover .logo-plus { transform: scale(1.08) rotate(-4deg); }
+  .logo-plus { position: relative; width: 30%; height: auto; transition: transform 0.5s var(--ease); }
+  .logo:hover .logo-plus { transform: scale(1.08) rotate(30deg); }
   .hdr.is-scrolled .logo { transform: scale(0.62); transform-origin: 30% 30%; }
   .hdr.is-hidden .logo, .hdr.is-hidden .menu-btn { transform: translateY(-160%); }
 
@@ -144,7 +144,7 @@ const social = [['iso@colabstudio.cl', 'mailto:iso@colabstudio.cl'], ['Bēhance'
   .tg-left { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 50px); }
   .tg-burger { width: 40px; color: var(--pink-2); display: block; }
   .tg-burger :global(svg) { width: 100%; height: auto; display: block; }
-  .tg-logo img { width: clamp(170px, 18.4vw, 349px); height: auto; }
+  .tg-logo img { width: clamp(128px, 13.8vw, 262px); height: auto; }
   .tg-nav { display: flex; gap: clamp(24px, 2.6vw, 50px); font-family: var(--f-display); font-stretch: 125%; font-size: var(--fs-body); }
   .tg-nav a { position: relative; }
   .tg-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform 0.4s var(--ease); }
@@ -212,7 +212,7 @@ const social = [['iso@colabstudio.cl', 'mailto:iso@colabstudio.cl'], ['Bēhance'
     .menu-social { width: calc(100% - 48px); justify-content: space-between; gap: 0; font-size: 0.95rem; }
   }
   @media (max-width: 560px) {
-    .tg-logo img { width: 140px; }
+    .tg-logo img { width: 105px; }
     .tg-search { display: none; }
   }
 </style>

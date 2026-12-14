@@ -1,4 +1,7 @@
-"""Convierte los assets descargados de Figma ("Sitio") a /public.
+"""Convierte los assets descargados de Figma a /public.
+
+Después de correrlo: python3 scripts/clean.py (borra la marca original de reel y post-5)
+y python3 scripts/marks.py (anillo y asterisco del logo).
 
 raw/  : archivos bajados de las URLs del MCP de Figma (nombre = hash del asset)
 exp/  : renders 2x de grupos compuestos (manos, corazón, etc.), exportados desde Figma
@@ -20,7 +23,7 @@ RASTER = {
   # Home
   '1bc2837d': ('hero-bg', 1920), '9fb85255': ('hero-circle', 900),
   '71c67d34': ('hand-fist', 700), 'a8bc24e5': ('hand-rock', 800), 'cbe1eb8b': ('hand-point', 500),
-  '69af5d90': ('video-equipo', 1920), 'd80d958c': ('tgf-bg', 1600), '6425b15a': ('tgf-logo', 600),
+  'd80d958c': ('tgf-bg', 1600), '6425b15a': ('tgf-logo', 600),
   '94565f48': ('gradient', 1400), 'ccf39770': ('pill-1', 500), '12e1febc': ('pill-2', 500),
   '0cd076c7': ('avatar-ricardo', 200), '33538ead': ('avatar-alexandra', 200),
   '7655ca22': ('partner-google', 250), 'aec1e885': ('partner-asana', 440), 'cb9a53d4': ('partner-shopify', 526), 'b599f5e5': ('partner-meta', 430),
@@ -39,7 +42,7 @@ RASTER = {
   '6d3f83c4': ('post-ia', 1600), 'd9335e1c': ('post-1', 1200), '15bef62c': ('post-2', 1200), '77edee1e': ('post-3', 1200),
   '8ecd4ab0': ('post-4', 1200), '096def4b': ('post-5', 1200), '39e4cf98': ('post-6', 1200), 'c8410813': ('post-7', 1200),
   '3e38d804': ('post-8', 1200), '1f3921c9': ('post-9', 1200), '3bf0e4a2': ('post-10', 1200), 'ca996e66': ('post-11', 1200),
-  '8bc65b4f': ('post-12', 1200), '8f41770a': ('avatar-equipo', 128),
+  '8bc65b4f': ('post-12', 1200),
 }
 # Recortes que aplica el Figma sobre la imagen original (x0, y0, x1, y1 en px de la fuente)
 CROPS = {'a3355ba7': (2192, 720, 3858, 1573), '54285759': (374, 156, 3000, 1513)}

@@ -36,14 +36,14 @@ const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asan
 
   <!-- Historia -->
   <section class="intro">
-    <div class="wrap"><h2 class="h1 intro-title" data-split>Queremos que tu audiencia viva tu historia.</h2></div>
+    <div class="wrap"><h2 class="h1 intro-title" data-split>Esto es una maqueta navegable.</h2></div>
     <div class="intro-grid">
-      <p class="intro-note body"><span>Vamos a crear tu éxito juntos.</span><Icon name="arrow" class="intro-arrow" /></p>
+      <p class="intro-note body"><span>Pieza de portafolio.</span><Icon name="arrow" class="intro-arrow" /></p>
       <div class="intro-copy">
-        <p class="h2" data-reveal>Llegamos hasta aquí siendo inquietos, partiendo de lo <span class="circled">básico.<img src={`${b}/svg/ellipse-yellow.svg`} alt="" data-draw /></span></p>
-        <p class="h2" data-reveal>Hoy, seguimos con fuerza nuestro compromiso de ayudar a marcas como la tuya a traspasar el estándar y moverse en una zona de crecimiento y aprendizaje.</p>
-        <p class="lead intro-small" data-reveal>El éxito de ventas de tu negocio es el resultado de construir una narrativa de marca convincente y transmitirla a través de esfuerzos de marketing minucioso y enfocado.</p>
-        <p class="h2 intro-last" data-reveal>Esto significa que todo en conjunto funciona a la perfección para aumentar la notoriedad, la reputación y las ventas.</p>
+        <p class="h2" data-reveal>Un sitio de agencia diseñado y llevado a código desde lo <span class="circled">básico.<img src={`${b}/svg/ellipse-yellow.svg`} alt="" data-draw /></span></p>
+        <p class="h2" data-reveal>Lo que ves es el diseño funcionando: animaciones, transiciones y recorridos tal como se pensaron en Figma.</p>
+        <p class="lead intro-small" data-reveal>Los textos, clientes y testimonios son contenido de muestra. Diseño UI: <a href="https://www.behance.net/isoovalencia" target="_blank" rel="noopener" >Iso Valencia</a>.</p>
+        <p class="h2 intro-last" data-reveal>Recórrela como si fuera el sitio publicado: cada sección se puede tocar.</p>
         <div data-reveal><Btn href="/nosotros">conoce más sobre nosotros</Btn></div>
       </div>
     </div>
@@ -141,7 +141,7 @@ const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asan
 
   <!-- Video -->
   <section class="video" data-video>
-    <img src={`${b}/img/video-equipo.webp`} alt="Equipo editorial, fundador de Agencia, frente a la cámara" loading="lazy" data-parallax="0.06" />
+    <img src={`${b}/img/video.webp`} alt="Fotograma del video de presentación" loading="lazy" data-parallax="0.06" />
     <button type="button" class="play" aria-label="Reproducir video"><Icon name="play" /></button>
   </section>
 
@@ -184,6 +184,8 @@ const partners = [['partner-google', 'Google Partner', 124, 119], ['partner-asan
 </Base>
 
 <style>
+  .intro-small a { color: inherit; text-decoration: none; text-underline-offset: 0.2em; }
+  .intro-small a:hover { text-decoration: underline; }
   /* Hero */
   .hero { position: relative; min-height: max(100svh, 640px); overflow: hidden; color: var(--pink); }
   .hero-bg { position: absolute; inset: 0; }

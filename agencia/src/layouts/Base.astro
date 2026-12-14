@@ -19,7 +19,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Agencia: marketing, branding, tecnología y automatización para marcas que quieren crecer.',
+  description = 'Maqueta navegable de un sitio de agencia. Diseño UI: Iso Valencia.',
   theme = 'dark',
   header = 'main',
   cta = true,
@@ -33,11 +33,14 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="referrer" content="no-referrer" />
     <title>{title} · Agencia</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#181416" />
-    <link rel="icon" href={`${b}/svg/logo-plus.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${b}/svg/logo-mark.svg`} type="image/svg+xml" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <ClientRouter />
   </head>

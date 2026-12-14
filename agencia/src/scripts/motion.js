@@ -121,7 +121,7 @@ function initReveals() {
   $$('[data-rise]').forEach((el) => {
     gsap.from(el, { yPercent: 35, opacity: 0, duration: 1.4, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 95%' } });
   });
-  // Letras grandes (Agencia)
+  // Letras grandes (hero)
   $$('[data-chars]').forEach((el) => {
     if (!el.dataset.charsDone) {
       const txt = el.textContent;

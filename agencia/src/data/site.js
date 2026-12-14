@@ -1,4 +1,4 @@
-// Contenido de la maqueta. Textos del Figma "Sitio" salvo donde se indica "muestra".
+// Contenido de la maqueta. Textos del Figma salvo donde se indica "muestra".
 
 export const services = [
   {
@@ -147,7 +147,7 @@ export const iaBody = [
 export const iaIntro = 'En la era digital actual, las tecnologías de inteligencia artificial están transformando radicalmente la forma en que hacemos negocios. Ya no se trata solo de automatizar tareas, sino de potenciar la creatividad y la toma de decisiones. Si eres un emprendedor buscando herramientas para impulsar tu empresa, aquí te presentamos cinco de ellas que pueden llevar tu negocio al siguiente nivel.';
 export const iaOutro = [
   'En resumen, estas cinco inteligencias artificiales tienen el potencial de revolucionar la forma en que gestionas tu negocio. Desde la mejora de la comunicación, pasando por la creación de contenido hasta la toma de decisiones basada en datos, estas herramientas te brindan una ventaja competitiva en un mundo cada vez más digital. ¡Aprovéchalas e impulsa tu negocio para alcanzar el éxito!',
-  'En la agencia estamos comprometidos con la innovación y el avance tecnológico de las marcas. Estamos en constante evolución, siempre en beta, para asegurarnos de que nuestras soluciones sean de vanguardia. Con nuestra consultoría, tu empresa puede reducir costos y obtener la ventaja tecnológica que necesita para mantenerse a la vanguardia en un mundo cada vez más digital.',
+  'Estamos comprometidos con la innovación y el avance tecnológico de las marcas. Estamos en constante evolución, siempre en beta, para asegurarnos de que nuestras soluciones sean de vanguardia. Con nuestra consultoría, tu empresa puede reducir costos y obtener la ventaja tecnológica que necesita para mantenerse a la vanguardia en un mundo cada vez más digital.',
 ];
 
 export const testimonials = [
@@ -156,4 +156,4 @@ export const testimonials = [
   { name: 'Alexandra Castillo', role: 'Regional Marketing Manager ACF Technologies', img: 'avatar-alexandra' },
   { name: 'Ricardo Roman', role: 'Chief Revenue Officer Fracttal', img: 'avatar-ricardo' },
 ];
-export const quote = 'Trabajar con la agencia es un agregado. Entienden y interpretan tus necesidades, te acompañan en el desarrollo de la estrategia, no solo se limitan a publicar material. Su visión crítica brinda perspectivas únicas. La experiencia del equipo se nota en el diseño, creatividad y contenido. ¡Los recomiendo, gran experiencia!';
+export const quote = 'Trabajar con ellos es un agregado. Entienden y interpretan tus necesidades, te acompañan en el desarrollo de la estrategia, no solo se limitan a publicar material. Su visión crítica brinda perspectivas únicas. La experiencia del equipo se nota en el diseño, creatividad y contenido. ¡Los recomiendo, gran experiencia!';
