@@ -118,16 +118,21 @@
   }
 
   function fit(frame, opts) {
-    var vw = window.innerWidth, vh = window.innerHeight, s, h = opts.height;
-    if (opts.mobile && vw < 768) {
-      // En el teléfono, la pantalla móvil ocupa todo el ancho y el alto disponible
+    var vw = window.innerWidth, vh = window.innerHeight, s, h;
+    if (opts.mobile && vw >= 768) {
+      // Pantalla móvil vista en un computador: se muestra entera, como un teléfono
+      s = Math.min(vw / opts.width, vh / opts.height);
+      h = opts.height;
+    } else {
+      // Llena todo el ancho; el alto se estira hasta el borde de la ventana
       s = vw / opts.width;
       h = vh / s;
-    } else {
-      s = Math.min(vw / opts.width, vh / opts.height);
+      var minH = opts.mobile ? 560 : 640;
+      if (h < minH) { h = minH; s = vh / h; }
     }
     frame.style.width = opts.width + 'px';
     frame.style.height = h + 'px';
+    frame.style.setProperty('--hs-h', h + 'px');
     frame.style.transform = 'scale(' + s + ')';
   }
 

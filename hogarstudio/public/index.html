@@ -79,7 +79,7 @@ class Component extends DCLogic {
     if (this.state.out) return;
     const a = e.currentTarget;
     const dx = Math.round(720 - (a.offsetLeft + a.offsetWidth / 2));
-    const dy = Math.round(450 - (a.offsetTop + a.offsetHeight / 2));
+    const dy = Math.round(document.getElementById('hs-frame').offsetHeight / 2 - (a.offsetTop + a.offsetHeight / 2));
     this.setState({ out: which, set: which, i: 0, dx, dy });
     this.navT = setTimeout(() => { this.nav = true; a.click(); this.nav = false; }, 1050);
   }

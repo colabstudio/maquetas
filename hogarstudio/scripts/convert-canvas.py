@@ -63,6 +63,11 @@ def convert(src, name):
     tpl = re.sub(r'\s([\w:-]+)="([^"]*)"', attr, tpl)
     # La raíz toma el alto del marco (en el teléfono crece al alto de la pantalla)
     tpl = tpl.replace(f'height: {h}px', 'height: 100%', 1)
+    # Otros elementos del alto de la pantalla siguen el alto real del marco
+    tpl = tpl.replace(f'height: {h}px', f'height: var(--hs-h, {h}px)')
+    # La salida de la portada centra la palabra elegida en el marco, sea cual sea su alto
+    code = code.replace(f'scrollTop / {h})', 'scrollTop / e.currentTarget.clientHeight)')
+    code = code.replace(f'Math.round({h // 2} -', "Math.round(document.getElementById('hs-frame').offsetHeight / 2 -")
 
     def fix(text):
         text = re.sub(r'/_blob/([0-9a-f]{32})', asset, text)
