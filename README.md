@@ -7,6 +7,7 @@ Maquetas interactivas para presentar a clientes. Cada carpeta es un sitio y se p
 |---|---|
 | `proases/` | maquetas.colabstudio.cl/proases |
 | `agencia/` | maquetas.colabstudio.cl/agencia |
+| `hogarstudio/` | maquetas.colabstudio.cl/hogarstudio |
 
 La raíz (`maquetas.colabstudio.cl`) redirige a colabstudio.cl, para que no se vea un listado de clientes. Todo sale con `noindex`.
 
