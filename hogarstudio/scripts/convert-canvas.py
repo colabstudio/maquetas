@@ -122,6 +122,9 @@ def convert(src, name):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Hogar Studio · {title}</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 {'<script>' + redirect + '</script>' + chr(10) if redirect else ''}{helmet}
 <style>
 html, body {{ margin: 0; height: 100%; background: #171615; overflow: hidden; }}
