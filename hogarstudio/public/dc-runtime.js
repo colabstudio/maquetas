@@ -147,6 +147,16 @@
       inst.__bindings = bind(frame, inst);
       inst.__render();
       if (inst.componentDidMount) inst.componentDidMount();
+      // #conversemos abre el formulario de contacto de la pantalla
+      var talk = function () {
+        if (location.hash !== '#conversemos') return;
+        history.replaceState(null, '', location.pathname + location.search);
+        var open = inst.__vals && inst.__vals.openDrawer;
+        if (inst.state.menu) inst.setState({ menu: false });
+        if (typeof open === 'function') open();
+      };
+      talk();
+      window.addEventListener('hashchange', talk);
       // Al volver con el botón Atrás, partir de cero en vez de mostrar la animación de salida
       window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
       return inst;

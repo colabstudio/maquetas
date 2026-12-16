@@ -38,6 +38,40 @@ def asset(m):
     raise SystemExit(f'Falta la imagen {bid} en public/assets')
 
 
+INSTAGRAM = 'https://www.instagram.com/hogar.studio/'
+EMAIL = 'mailto:hola@hogar.studio'
+
+
+def link_contacts(tpl, name, mobile):
+    """Conecta los links que en el canvas quedaron en href="#"."""
+    home = 'movil.html' if mobile else 'index.html'
+    # Sin formulario en la pantalla, "Conversemos" abre el de Nosotros
+    talk = 'nosotros.html#conversemos' if name == 'Main' else '#conversemos'
+
+    def a(m):
+        attrs, inner = m.group(1), m.group(2)
+        text = re.sub(r'<[^>]+>', '', inner).strip()
+        if 'aria-label="Hogar Studio, inicio"' in attrs:
+            href, extra = home, ''
+        elif text.startswith('Instagram'):
+            href, extra = INSTAGRAM, ' target="_blank" rel="noopener"'
+        elif text.startswith('hola@') or text.startswith('Correo'):
+            href, extra = EMAIL, ''
+        elif text.startswith('WhatsApp') or text.startswith('Contacto'):
+            href, extra = talk, ''
+        else:
+            return m.group(0)
+        return f'<a href="{href}"{extra}{attrs}>{inner}</a>'
+
+    tpl = re.sub(r'<a href="#"([^>]*)>(.*?)</a>', a, tpl, flags=re.S)
+    if name == 'Main':
+        # En la portada, <main> cubre toda la pantalla y tapaba los links del menú superior
+        tpl = tpl.replace('<header data-dc-style="position: absolute;', '<header data-dc-style="z-index: 4; position: absolute;', 1)
+    tpl = tpl.replace('<span>hola@hogar.studio</span>', f'<a href="{EMAIL}">hola@hogar.studio</a>')
+    tpl = tpl.replace('<span>WhatsApp</span>', f'<a href="{talk}">WhatsApp</a>')
+    return tpl
+
+
 def convert(src, name):
     page, title, pair, mobile = PAGES[name]
     s = open(src, encoding='utf-8').read()
@@ -75,6 +109,7 @@ def convert(src, name):
         return text
 
     helmet, tpl = fix(helmet), fix(tpl)
+    tpl = link_contacts(tpl, name, mobile)
     # En pantallas angostas, la versión de escritorio salta a su pareja móvil.
     # Las pantallas móviles se pueden ver en cualquier pantalla.
     redirect = '' if mobile else f"if (window.innerWidth < 768) location.replace('{pair}');"
