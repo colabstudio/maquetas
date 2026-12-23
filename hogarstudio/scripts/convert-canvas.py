@@ -39,7 +39,7 @@ def asset(m):
 
 
 INSTAGRAM = 'https://www.instagram.com/hogar.studio/'
-EMAIL = 'mailto:hola@hogar.studio'
+EMAIL = 'mailto:hola@hogarstudio.art'
 
 
 def link_contacts(tpl, name, mobile):
@@ -67,7 +67,8 @@ def link_contacts(tpl, name, mobile):
     if name == 'Main':
         # En la portada, <main> cubre toda la pantalla y tapaba los links del menú superior
         tpl = tpl.replace('<header data-dc-style="position: absolute;', '<header data-dc-style="z-index: 4; position: absolute;', 1)
-    tpl = tpl.replace('<span>hola@hogar.studio</span>', f'<a href="{EMAIL}">hola@hogar.studio</a>')
+    tpl = tpl.replace('hola@hogar.studio', 'hola@hogarstudio.art')  # hogar.studio no es de Hogar
+    tpl = tpl.replace('<span>hola@hogarstudio.art</span>', f'<a href="{EMAIL}">hola@hogarstudio.art</a>')
     tpl = tpl.replace('<span>WhatsApp</span>', f'<a href="{talk}">WhatsApp</a>')
     return tpl
 
