@@ -42,6 +42,13 @@ INSTAGRAM = 'https://www.instagram.com/hogar.studio/'
 EMAIL = 'mailto:hola@hogarstudio.art'
 
 
+CONTACT_CSS = '''<style>
+.hs-contacto{text-decoration:underline transparent;text-underline-offset:5px;transition:color 200ms,text-decoration-color 200ms,border-color 200ms}
+.hs-contacto[style*="border-bottom"]{text-decoration:none}
+.hs-contacto:hover,.hs-contacto:focus-visible,.hs-contacto:active{color:#ffd449;text-decoration-color:#ffd449;border-color:#ffd449!important}
+</style>'''
+
+
 def link_contacts(tpl, name, mobile):
     """Conecta los links que en el canvas quedaron en href="#"."""
     home = 'movil.html' if mobile else 'index.html'
@@ -70,6 +77,9 @@ def link_contacts(tpl, name, mobile):
     tpl = tpl.replace('hola@hogar.studio', 'hola@hogarstudio.art')  # hogar.studio no es de Hogar
     tpl = tpl.replace('<span>hola@hogarstudio.art</span>', f'<a href="{EMAIL}">hola@hogarstudio.art</a>')
     tpl = tpl.replace('<span>WhatsApp</span>', f'<a href="{talk}">WhatsApp</a>')
+    if not mobile:
+        # Links de correo y WhatsApp: en escritorio se subrayan y pasan a amarillo (ver CONTACT_CSS)
+        tpl = re.sub(r'<a (?=[^>]*>(?:WhatsApp|Correo|hola@hogarstudio\.art)</a>)', '<a class="hs-contacto" ', tpl)
     return tpl
 
 
@@ -126,7 +136,7 @@ def convert(src, name):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-{'<script>' + redirect + '</script>' + chr(10) if redirect else ''}{helmet}
+{'<script>' + redirect + '</script>' + chr(10) if redirect else ''}{helmet}{'' if mobile else chr(10) + CONTACT_CSS}
 <style>
 html, body {{ margin: 0; height: 100%; background: #171615; overflow: hidden; }}
 #hs-stage {{ position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }}

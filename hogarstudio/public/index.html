@@ -22,6 +22,11 @@ a:hover{color:#fef7e7}
 .mk-ring{background:#fef7e7;-webkit-mask:url(assets/3d339d04d739e444da83b56919ccc38a.svg) center/contain no-repeat;mask:url(assets/3d339d04d739e444da83b56919ccc38a.svg) center/contain no-repeat}
 </style>
 <style>
+.hs-contacto{text-decoration:underline transparent;text-underline-offset:5px;transition:color 200ms,text-decoration-color 200ms,border-color 200ms}
+.hs-contacto[style*="border-bottom"]{text-decoration:none}
+.hs-contacto:hover,.hs-contacto:focus-visible,.hs-contacto:active{color:#ffd449;text-decoration-color:#ffd449;border-color:#ffd449!important}
+</style>
+<style>
 html, body { margin: 0; height: 100%; background: #171615; overflow: hidden; }
 #hs-stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 #hs-frame { flex: none; position: relative; transform-origin: center center; }
@@ -65,8 +70,8 @@ html, body { margin: 0; height: 100%; background: #171615; overflow: hidden; }
 
 <footer data-dc-style="position: absolute; left: 0; right: 0; bottom: 0; opacity: {{chromeOp}}; transition: opacity 400ms; display: flex; justify-content: space-between; align-items: center; padding: 24px 40px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(254,247,231,.85)">
 <span>Ñuñoa, Santiago</span>
-<a href="mailto:hola@hogarstudio.art">hola@hogarstudio.art</a>
-<a href="nosotros.html#conversemos">WhatsApp</a>
+<a class="hs-contacto" href="mailto:hola@hogarstudio.art">hola@hogarstudio.art</a>
+<a class="hs-contacto" href="nosotros.html#conversemos">WhatsApp</a>
 <span style="opacity: .5">{{caption}} · {{counter}}</span>
 </footer>
 </div>
